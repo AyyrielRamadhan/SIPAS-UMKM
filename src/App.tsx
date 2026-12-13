@@ -18,6 +18,7 @@ import { ReceiptPage } from '@/features/public/ReceiptPage';
 import { TrackingPage } from '@/features/public/TrackingPage';
 import { ComplaintPage } from '@/features/public/ComplaintPage';
 import { HowItWorksPage } from '@/features/public/HowItWorksPage';
+import { PurchaseHistoryPage } from '@/features/public/PurchaseHistoryPage';
 import { NotFoundPage } from '@/features/public/NotFoundPage';
 import { LoginPage } from '@/features/auth/LoginPage';
 import { RegisterPage } from '@/features/auth/RegisterPage';
@@ -57,6 +58,7 @@ export default function App() {
           <Route path="/lacak" element={<TrackingPage />} />
           <Route path="/keluhan" element={<ComplaintPage />} />
           <Route path="/cara-kerja" element={<HowItWorksPage />} />
+          <Route path="/riwayat" element={<PurchaseHistoryPage />} />
           <Route path="*" element={<NotFoundPage />} />
         </Route>
 

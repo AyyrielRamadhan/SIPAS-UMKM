@@ -170,6 +170,7 @@ export function PublicLayout() {
             <p className="text-xs font-bold uppercase tracking-wider text-navy">Jelajahi</p>
             <ul className="mt-3 space-y-2 text-sm text-muted-foreground">
               <li><Link to="/katalog" className="hover:text-primary">Katalog Produk</Link></li>
+              <li><Link to="/riwayat" className="hover:text-primary">Riwayat Pembelian</Link></li>
               <li><Link to="/lacak" className="hover:text-primary">Lacak Pesanan</Link></li>
               <li><Link to="/keranjang" className="hover:text-primary">Keranjang Belanja</Link></li>
               <li><Link to="/keluhan" className="hover:text-primary">Laporkan Kendala</Link></li>
