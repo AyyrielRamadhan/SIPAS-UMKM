@@ -50,27 +50,27 @@ export function parseDate(value?: string | null): Date | null {
 
 export function formatDate(value?: string | null): string {
   const date = parseDate(value);
-  return date ? format(date, 'dd MMM yyyy', { locale: localeId }) : '—';
+  return date ? format(date, 'dd MMM yyyy', { locale: localeId }) : '-';
 }
 
 export function formatDateTime(value?: string | null): string {
   const date = parseDate(value);
-  return date ? format(date, 'dd MMM yyyy, HH:mm', { locale: localeId }) : '—';
+  return date ? format(date, 'dd MMM yyyy, HH:mm', { locale: localeId }) : '-';
 }
 
 export function formatTime(value?: string | null): string {
   const date = parseDate(value);
-  return date ? format(date, 'HH:mm', { locale: localeId }) : '—';
+  return date ? format(date, 'HH:mm', { locale: localeId }) : '-';
 }
 
 export function formatDateShort(value?: string | null): string {
   const date = parseDate(value);
-  return date ? format(date, 'dd MMM', { locale: localeId }) : '—';
+  return date ? format(date, 'dd MMM', { locale: localeId }) : '-';
 }
 
 export function relativeTime(value?: string | null): string {
   const date = parseDate(value);
-  if (!date) return '—';
+  if (!date) return '-';
   return formatDistanceToNow(date, { addSuffix: true, locale: localeId });
 }
 

@@ -2,13 +2,12 @@ import { useEffect, useState } from 'react';
 import { Link, Navigate, useNavigate, useSearchParams } from 'react-router-dom';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { Eye, EyeOff, KeyRound, LogIn, ShieldCheck, Store } from 'lucide-react';
+import { Eye, EyeOff, LogIn } from 'lucide-react';
 import { toast } from 'sonner';
 import { Button } from '@/components/ui/button';
 import { Field, Input } from '@/components/ui/input';
 import { Alert } from '@/components/ui/alert';
 import { loginSchema, type LoginValues } from '@/lib/validation';
-import { DEMO_ACCOUNTS } from '@/lib/constants';
 import { useAppStore } from '@/store';
 import { useDocumentTitle } from '@/hooks';
 
@@ -19,7 +18,6 @@ export function LoginPage() {
   const [submitting, setSubmitting] = useState(false);
   const login = useAppStore((state) => state.login);
   const session = useAppStore((state) => state.session);
-  const users = useAppStore((state) => state.users);
   const merchants = useAppStore((state) => state.merchants);
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
@@ -62,15 +60,6 @@ export function LoginPage() {
     navigate(target, { replace: true });
   };
 
-  const fillDemo = (kind: keyof typeof DEMO_ACCOUNTS) => {
-    form.setValue('identifier', DEMO_ACCOUNTS[kind].email);
-    form.setValue('password', DEMO_ACCOUNTS[kind].password);
-    form.clearErrors();
-    setError(null);
-  };
-
-  const accountCount = users.length;
-
   return (
     <div>
       <p className="text-xs font-bold uppercase tracking-[0.18em] text-primary">Autentikasi</p>
@@ -86,7 +75,7 @@ export function LoginPage() {
           <Input
             id="identifier"
             autoComplete="username"
-            placeholder="merchant@sipas.demo atau 0812xxxxxxx"
+            placeholder="nama@email.com atau 08xxxxxxxxxx"
             {...form.register('identifier')}
           />
         </Field>
@@ -124,50 +113,10 @@ export function LoginPage() {
         </p>
       </form>
 
-      <div className="mt-7 rounded-xl border border-border bg-muted/40 p-4">
-        <div className="flex items-center gap-2">
-          <KeyRound className="size-4 text-primary" />
-          <p className="text-xs font-bold uppercase tracking-wider text-navy">Akun Demo</p>
-          <span className="ml-auto text-[10px] text-muted-foreground">{accountCount} akun terdaftar</span>
-        </div>
-        <div className="mt-3 space-y-2">
-          <button
-            type="button"
-            onClick={() => fillDemo('merchant')}
-            className="flex w-full items-center gap-3 rounded-lg border border-border bg-surface p-3 text-left transition-colors hover:border-primary/40"
-          >
-            <span className="flex size-9 items-center justify-center rounded-lg bg-primary-50 text-primary">
-              <Store className="size-4" />
-            </span>
-            <span className="min-w-0 flex-1">
-              <span className="block text-xs font-semibold text-navy">Pemilik UMKM</span>
-              <span className="block truncate text-[11px] text-muted-foreground">
-                {DEMO_ACCOUNTS.merchant.email} · {DEMO_ACCOUNTS.merchant.password}
-              </span>
-            </span>
-            <span className="text-[11px] font-semibold text-primary">Gunakan</span>
-          </button>
-          <button
-            type="button"
-            onClick={() => fillDemo('admin')}
-            className="flex w-full items-center gap-3 rounded-lg border border-border bg-surface p-3 text-left transition-colors hover:border-primary/40"
-          >
-            <span className="flex size-9 items-center justify-center rounded-lg bg-amber-50 text-amber-600">
-              <ShieldCheck className="size-4" />
-            </span>
-            <span className="min-w-0 flex-1">
-              <span className="block text-xs font-semibold text-navy">Admin Platform</span>
-              <span className="block truncate text-[11px] text-muted-foreground">
-                {DEMO_ACCOUNTS.admin.email} · {DEMO_ACCOUNTS.admin.password}
-              </span>
-            </span>
-            <span className="text-[11px] font-semibold text-primary">Gunakan</span>
-          </button>
-        </div>
-        <p className="mt-3 text-[11px] leading-relaxed text-muted-foreground">
-          Kata sandi demo di-hash dengan bcrypt di peramban. Percobaan gagal 5 kali akan mengunci
-          sementara selama 10 menit.
-        </p>
+      <div className="mt-7 rounded-xl border border-border bg-muted/40 p-4 text-xs leading-relaxed text-muted-foreground">
+        Pelanggan tidak perlu membuat akun untuk berbelanja. Akun hanya diperlukan bagi pemilik
+        toko dan admin platform. Percobaan masuk yang gagal lima kali akan mengunci akun sementara
+        selama sepuluh menit.
       </div>
     </div>
   );

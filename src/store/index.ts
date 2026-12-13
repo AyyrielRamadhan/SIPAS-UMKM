@@ -14,6 +14,7 @@ import type {
   LoginAttempt,
   MerchantProfile,
   MerchantStatus,
+  MerchantVerification,
   Order,
   OrderItem,
   OrderStatus,
@@ -25,7 +26,7 @@ import type {
   Session,
   User,
 } from '@/types';
-import { createSeedData } from '@/data/seed';
+import { createInitialData } from '@/data/initial-data';
 import {
   STORAGE_KEY,
   STORE_VERSION,
@@ -41,7 +42,7 @@ interface AppData {
   version: number;
   users: User[];
   merchants: MerchantProfile[];
-  verifications: import('@/types').MerchantVerification[];
+  verifications: MerchantVerification[];
   categories: Category[];
   products: Product[];
   promos: PromoCode[];
@@ -106,16 +107,15 @@ interface AppActions {
   ) => ActionResult;
   markNotificationRead: (notificationId: string) => void;
   markAllNotificationsRead: (role: Session['role'], recipientId?: string) => void;
-  resetDemo: () => void;
 }
 
 export type AppStore = AppData & AppActions;
 
 function buildInitialState(): AppData {
-  const seed = createSeedData();
+  const initial = createInitialData();
   return {
     version: STORE_VERSION,
-    ...seed,
+    ...initial,
     cart: { merchantId: null, items: [] },
     session: null,
     loginAttempts: {},
@@ -1522,21 +1522,12 @@ export const useAppStore = create<AppStore>()(
             return matchesRole && matchesRecipient ? { ...item, isRead: true } : item;
           }),
         }),
-
-      resetDemo: () => {
-        const fresh = buildInitialState();
-        const currentSession = get().session;
-        const session = currentSession && fresh.users.some((user) => user.id === currentSession.userId)
-          ? currentSession
-          : null;
-        set({ ...fresh, session });
-      },
     }),
     {
       name: STORAGE_KEY,
       version: STORE_VERSION,
       migrate: (persisted, version) =>
-        version === STORE_VERSION ? (persisted as AppStore) : ({ ...initialData } as AppStore),
+        version === STORE_VERSION ? (persisted as AppStore) : (buildInitialState() as unknown as AppStore),
     },
   ),
 );

@@ -1,11 +1,10 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { NavLink } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { LogOut, Menu, RotateCcw, X } from 'lucide-react';
+import { LogOut, Menu, X } from 'lucide-react';
 import { toast } from 'sonner';
-import { BrandLogo, DemoBadge } from '@/components/shared/brand';
+import { BrandLogo } from '@/components/shared/brand';
 import { Avatar } from '@/components/shared/misc';
-import { ConfirmDialog } from '@/components/shared/confirm-dialog';
 import { NotificationBell } from '@/components/shared/notification-bell';
 import { useAppStore } from '@/store';
 import { currentUser, merchantForUser } from '@/store/selectors';
@@ -33,16 +32,28 @@ export function DashboardShell({
   children: React.ReactNode;
 }) {
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [resetOpen, setResetOpen] = useState(false);
   const session = useAppStore((state) => state.session);
   const users = useAppStore((state) => state.users);
   const merchants = useAppStore((state) => state.merchants);
   const logout = useAppStore((state) => state.logout);
-  const resetDemo = useAppStore((state) => state.resetDemo);
 
   const user = currentUser(users, session);
   const merchant = merchantForUser(merchants, session?.userId);
   const role = (session?.role ?? 'merchant') as Session['role'];
+
+  useEffect(() => {
+    if (!mobileOpen) return;
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setMobileOpen(false);
+    };
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    window.addEventListener('keydown', onKey);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener('keydown', onKey);
+    };
+  }, [mobileOpen]);
 
   const handleLogout = () => {
     logout();
@@ -67,9 +78,6 @@ export function DashboardShell({
         <span className="inline-flex items-center rounded-full bg-primary-50 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-primary">
           {roleLabel}
         </span>
-        <div className="mt-1.5">
-          <DemoBadge />
-        </div>
       </div>
 
       <nav className="mt-4 flex-1 space-y-1 overflow-y-auto px-3 pb-4">
@@ -109,14 +117,6 @@ export function DashboardShell({
       </nav>
 
       <div className="border-t border-border p-3">
-        <button
-          type="button"
-          onClick={() => setResetOpen(true)}
-          className="mb-2 flex w-full items-center gap-2 rounded-lg px-2.5 py-2 text-[11px] font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-navy"
-        >
-          <RotateCcw className="size-3.5" />
-          Reset data demo
-        </button>
         <div className="flex items-center gap-2.5 rounded-lg bg-muted/60 p-2.5">
           <Avatar name={user?.name ?? 'Pengguna'} />
           <div className="min-w-0 flex-1">
@@ -155,7 +155,7 @@ export function DashboardShell({
             initial={{ x: '-100%' }}
             animate={{ x: 0 }}
             transition={{ duration: 0.2, ease: 'easeOut' }}
-            className="relative z-10 h-full w-72 border-r border-border bg-surface"
+            className="relative z-10 h-full w-72 max-w-[85vw] border-r border-border bg-surface"
           >
             {sidebar}
           </motion.aside>
@@ -167,7 +167,7 @@ export function DashboardShell({
           <button
             type="button"
             onClick={() => setMobileOpen(true)}
-            className="flex size-10 items-center justify-center rounded-lg text-navy hover:bg-muted lg:hidden"
+            className="flex size-11 items-center justify-center rounded-lg text-navy hover:bg-muted lg:hidden"
             aria-label="Buka menu"
           >
             <Menu className="size-5" />
@@ -194,23 +194,10 @@ export function DashboardShell({
 
         <main className="mx-auto w-full max-w-7xl px-4 py-6 sm:px-6 lg:px-8">{children}</main>
 
-        <footer className="mx-auto w-full max-w-7xl px-4 pb-6 text-center text-[11px] text-muted-foreground sm:px-6 lg:px-8">
-          SIPAS-UMKM · Mode demonstrasi akademik · Data hanya tersimpan di peramban ini
+        <footer className="mx-auto w-full max-w-7xl px-4 pb-6 text-center text-xs text-muted-foreground sm:px-6 lg:px-8">
+          SIPAS-UMKM · Data tersimpan di peramban ini
         </footer>
       </div>
-
-      <ConfirmDialog
-        open={resetOpen}
-        onOpenChange={setResetOpen}
-        title="Reset seluruh data demo?"
-        description="Semua perubahan produk, pesanan, promo, keluhan, dan aktivitas akan dikembalikan ke data awal. Akun demo tetap dapat digunakan. Tindakan ini tidak dapat dibatalkan."
-        confirmLabel="Reset data"
-        destructive
-        onConfirm={() => {
-          resetDemo();
-          toast.success('Data demo berhasil dikembalikan ke kondisi awal.');
-        }}
-      />
     </div>
   );
 }

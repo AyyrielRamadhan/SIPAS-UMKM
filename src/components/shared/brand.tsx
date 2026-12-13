@@ -58,18 +58,3 @@ export function BrandLogo({
     </span>
   );
 }
-
-export function DemoBadge({ className }: { className?: string }) {
-  return (
-    <span
-      className={cn(
-        'inline-flex items-center gap-1 rounded-full border border-amber-300 bg-amber-100 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-amber-800',
-        className,
-      )}
-      title="Aplikasi berjalan dalam mode demonstrasi akademik"
-    >
-      <span className="size-1.5 rounded-full bg-amber-500" />
-      Mode Demo
-    </span>
-  );
-}

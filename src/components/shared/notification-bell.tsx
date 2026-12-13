@@ -41,7 +41,7 @@ export function NotificationBell({
       <button
         type="button"
         onClick={() => setOpen((value) => !value)}
-        className="relative flex size-10 items-center justify-center rounded-lg text-muted-foreground transition-colors hover:bg-muted hover:text-navy"
+        className="relative flex size-11 items-center justify-center rounded-lg text-muted-foreground transition-colors hover:bg-muted hover:text-navy"
         aria-label={`Notifikasi${unread > 0 ? `, ${unread} belum dibaca` : ''}`}
         aria-expanded={open}
       >
@@ -54,7 +54,7 @@ export function NotificationBell({
       </button>
 
       {open ? (
-        <div className="absolute right-0 top-12 z-50 w-[19rem] overflow-hidden rounded-xl border border-border bg-surface shadow-xl sm:w-96">
+        <div className="absolute right-0 top-12 z-50 w-[19rem] max-w-[calc(100vw-2rem)] overflow-hidden rounded-xl border border-border bg-surface shadow-xl sm:w-96">
           <div className="flex items-center justify-between border-b border-border px-4 py-3">
             <p className="text-sm font-semibold text-navy">Notifikasi</p>
             <button

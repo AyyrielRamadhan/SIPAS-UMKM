@@ -144,7 +144,7 @@ Fitur yang termasuk dalam ruang lingkup pengembangan:
 
 ### 3.2 Out of Scope
 
-Fitur berikut tidak termasuk dalam versi demonstrasi akademik:
+Fitur berikut tidak termasuk dalam versi ini:
 
 1. Integrasi payment gateway untuk menerima pembayaran sungguhan.
 2. Integrasi otomatis dengan rekening bank atau penyedia QRIS.
@@ -699,20 +699,19 @@ Teknologi yang direncanakan:
 
 Pemilihan teknologi dapat disesuaikan setelah pemeriksaan repository. Pengembang harus mempertahankan teknologi yang sudah berjalan dengan baik jika perubahan tidak diperlukan.
 
-### 10.2 Academic Demo Mode
+### 10.2 Local Storage Mode
 
-Versi pertama merupakan demonstrasi akademik yang ditujukan untuk memperlihatkan alur dan fungsi utama aplikasi.
+Versi pertama difokuskan pada alur dan fungsi utama aplikasi.
 
 Ketentuan implementasi:
 
-- Menggunakan data demonstrasi.
+- Data awal kosong: hanya akun admin platform dan kategori default.
 - Menggunakan localStorage untuk menyimpan data pada browser.
-- Menyediakan akun demo Pemilik UMKM dan Admin Platform.
-- Menggunakan simulasi autentikasi.
-- Menggunakan simulasi pembayaran transfer dan QRIS.
+- Akun Pemilik UMKM dibuat melalui registrasi toko.
+- Autentikasi berjalan di sisi klien dengan hash bcrypt.
+- Pembayaran transfer bank dan QRIS diverifikasi manual oleh pemilik toko.
 - Tidak memproses pembayaran sungguhan.
-- Tidak mengumpulkan data pribadi pelanggan sungguhan.
-- Menampilkan keterangan bahwa aplikasi berjalan dalam mode DEMO.
+- Tidak mengumpulkan data pribadi pelanggan sungguhan ke server.
 
 ### 10.3 Hosting Constraints
 
@@ -727,7 +726,7 @@ Konfigurasi deployment:
 - Build menggunakan konfigurasi produksi Vite.
 - Deployment menggunakan GitHub Actions.
 
-GitHub Pages merupakan layanan hosting statis. Karena itu, localStorage hanya menyimpan data pada browser masing-masing pengguna. Versi demonstrasi tidak menyediakan sinkronisasi data terpusat antarperangkat.
+GitHub Pages merupakan layanan hosting statis. Karena itu, localStorage hanya menyimpan data pada browser masing-masing pengguna. Versi ini tidak menyediakan sinkronisasi data terpusat antarperangkat.
 
 Pengembangan backend dan database terpusat diperlukan sebelum aplikasi digunakan untuk operasional UMKM secara nyata.
 
@@ -735,7 +734,7 @@ Pengembangan backend dan database terpusat diperlukan sebelum aplikasi digunakan
 
 ## 11. Acceptance Criteria
 
-Produk dinyatakan memenuhi kebutuhan versi demonstrasi apabila kriteria berikut berhasil diuji.
+Produk dinyatakan memenuhi kebutuhan versi ini apabila kriteria berikut berhasil diuji.
 
 ### 11.1 Public Marketplace
 
@@ -747,7 +746,7 @@ Produk dinyatakan memenuhi kebutuhan versi demonstrasi apabila kriteria berikut 
 
 ### 11.2 Merchant
 
-- Pemilik UMKM dapat login menggunakan akun demo.
+- Pemilik UMKM dapat mendaftar dan login dengan akun yang dibuatnya.
 - Pemilik UMKM dapat melihat dashboard.
 - Pemilik UMKM dapat mengelola profil toko.
 - Pemilik UMKM dapat melakukan CRUD produk.
@@ -771,7 +770,7 @@ Produk dinyatakan memenuhi kebutuhan versi demonstrasi apabila kriteria berikut 
 
 ### 11.4 Admin
 
-- Admin dapat login menggunakan akun demo.
+- Admin dapat login menggunakan akun admin awal.
 - Admin dapat melihat pengajuan verifikasi toko.
 - Admin dapat menyetujui atau menolak pengajuan.
 - Admin dapat mengelola kategori produk.
@@ -783,7 +782,7 @@ Produk dinyatakan memenuhi kebutuhan versi demonstrasi apabila kriteria berikut 
 
 - Aplikasi berjalan pada desktop dan smartphone.
 - Navigasi utama berfungsi.
-- Data demonstrasi tersimpan setelah halaman dimuat ulang.
+- Data tersimpan setelah halaman dimuat ulang.
 - Validasi formulir berjalan.
 - Tidak terdapat error utama pada browser console.
 - Proses build produksi berhasil.
@@ -796,18 +795,18 @@ Produk dinyatakan memenuhi kebutuhan versi demonstrasi apabila kriteria berikut 
 
 | Risiko                                 | Dampak                                                     | Penanganan                                                            |
 | -------------------------------------- | ---------------------------------------------------------- | --------------------------------------------------------------------- |
-| GitHub Pages tidak menyediakan backend | Data tidak tersinkron antarperangkat                       | Gunakan localStorage untuk demonstrasi                                |
-| Penyimpanan lokal terbatas             | Data dapat hilang jika browser dibersihkan                 | Sediakan data awal dan fitur reset demo                               |
-| Simulasi pembayaran                    | Tidak membuktikan transaksi keuangan nyata                 | Tampilkan label pembayaran DEMO                                       |
+| GitHub Pages tidak menyediakan backend | Data tidak tersinkron antarperangkat                       | Gunakan localStorage untuk versi ini                                  |
+| Penyimpanan lokal terbatas             | Data dapat hilang jika browser dibersihkan                 | Sediakan data awal yang konsisten dan peringatan penyimpanan lokal    |
+| Pembayaran manual                      | Tidak membuktikan transaksi keuangan nyata                 | Pembayaran diverifikasi manual oleh pemilik toko                      |
 | Autentikasi frontend                   | Tidak aman untuk operasional produksi                      | Gunakan backend dan autentikasi server pada pengembangan berikutnya   |
-| Akses bersamaan                        | localStorage tidak menjamin penguncian stok antarperangkat | Simulasikan alur dan gunakan transaksi database pada backend produksi |
+| Akses bersamaan                        | localStorage tidak menjamin penguncian stok antarperangkat | Gunakan transaksi database pada backend produksi                      |
 | File gambar berukuran besar            | Memperlambat pemuatan aplikasi                             | Optimalkan ukuran dan format gambar                                   |
 
 ---
 
 ## 13. Success Metrics
 
-Keberhasilan versi demonstrasi diukur melalui indikator berikut:
+Keberhasilan versi ini diukur melalui indikator berikut:
 
 1. Seluruh fitur utama yang termasuk dalam ruang lingkup dapat diakses.
 2. Tiga aktor dapat menjalankan fungsi sesuai hak akses masing-masing.
@@ -847,7 +846,7 @@ Prioritas pengembangan ditentukan sebagai berikut.
 
 ## 15. Future Development
 
-Pengembangan lanjutan setelah demonstrasi akademik dapat mencakup:
+Pengembangan lanjutan setelah versi ini dapat mencakup:
 
 1. Backend API untuk pengelolaan data terpusat.
 2. Database relasional seperti PostgreSQL atau MySQL.

@@ -253,7 +253,7 @@ export function AdminComplaintsPage() {
                 <div className="mt-3">
                   <p className="mb-1.5 text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">Bukti pendukung</p>
                   <button type="button" onClick={() => setLightbox(true)} className="group relative overflow-hidden rounded-lg border border-border">
-                    <img src={selected.evidence} alt="Bukti keluhan" className="max-h-52 object-contain" />
+                    <img src={selected.evidence} alt="Bukti keluhan" width={640} height={480} className="max-h-52 w-full object-contain" />
                     <span className="absolute inset-0 flex items-center justify-center bg-navy/30 opacity-0 transition-opacity group-hover:opacity-100">
                       <ZoomIn className="size-5 text-white" />
                     </span>

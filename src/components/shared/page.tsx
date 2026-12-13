@@ -48,8 +48,8 @@ export function StatCard({
 }) {
   const toneClasses = {
     primary: 'bg-primary-50 text-primary',
-    success: 'bg-emerald-50 text-emerald-600',
-    accent: 'bg-amber-50 text-amber-600',
+    success: 'bg-emerald-50 text-emerald-700',
+    accent: 'bg-amber-50 text-amber-700',
     navy: 'bg-slate-100 text-navy',
     danger: 'bg-red-50 text-red-600',
   };
@@ -68,7 +68,7 @@ export function StatCard({
           <span
             className={cn(
               'inline-flex items-center gap-0.5 text-[11px] font-semibold',
-              positive ? 'text-emerald-600' : 'text-red-600',
+              positive ? 'text-emerald-700' : 'text-red-600',
             )}
           >
             {positive ? <TrendingUp className="size-3" /> : <TrendingDown className="size-3" />}

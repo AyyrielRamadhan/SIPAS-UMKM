@@ -25,7 +25,7 @@ export function ReceiptPage() {
           <EmptyState
             icon={FileX2}
             title="Struk belum tersedia"
-            description={order ? 'Struk digital diterbitkan setelah pembayaran diverifikasi oleh toko.' : 'Nomor invoice tidak ditemukan pada data demo ini.'}
+            description={order ? 'Struk digital diterbitkan setelah pembayaran diverifikasi oleh toko.' : 'Nomor invoice tidak ditemukan pada data aplikasi ini.'}
             action={order ? <Link to={`/pesanan/${order.invoice}`}><Button>Lihat Pesanan</Button></Link> : <Link to="/lacak"><Button>Lacak Pesanan</Button></Link>}
           />
         </div>
@@ -118,7 +118,7 @@ export function ReceiptPage() {
             {order.discount > 0 ? (
               <div className="flex justify-between">
                 <dt className="text-muted-foreground">Diskon {order.promoCode ? `(${order.promoCode})` : ''}</dt>
-                <dd className="text-emerald-600">− {formatCurrency(order.discount)}</dd>
+                <dd className="text-emerald-700">− {formatCurrency(order.discount)}</dd>
               </div>
             ) : null}
             <div className="flex justify-between border-t border-border pt-2 text-base">
@@ -129,9 +129,9 @@ export function ReceiptPage() {
 
           <div className="mt-6 border-t border-dashed border-border pt-4 text-center">
             <p className="text-[11px] font-semibold text-navy">Terima kasih telah mendukung UMKM lokal.</p>
-            <p className="mt-1 text-[10px] leading-relaxed text-muted-foreground">
-              Struk ini diterbitkan otomatis oleh SIPAS-UMKM. Dokumen merupakan bagian dari demonstrasi
-              akademik dan bukan bukti transaksi keuangan nyata.
+            <p className="mt-1 text-[11px] leading-relaxed text-muted-foreground">
+              Struk ini diterbitkan otomatis oleh SIPAS-UMKM setelah pembayaran diverifikasi.
+              Data transaksi tersimpan di peramban ini.
             </p>
             <p className="mt-2 inline-flex items-center gap-1 text-[10px] text-muted-foreground">
               <ShieldCheck className="size-3 text-primary" /> Diverifikasi oleh {payment?.verifiedBy ?? merchant?.ownerName}

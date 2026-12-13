@@ -64,7 +64,7 @@ export function ComplaintPage() {
     return (
       <div className="container-app py-12">
         <div className="mx-auto max-w-lg rounded-2xl border border-border bg-surface p-6 text-center">
-          <span className="mx-auto flex size-14 items-center justify-center rounded-2xl bg-emerald-50 text-emerald-600">
+          <span className="mx-auto flex size-14 items-center justify-center rounded-2xl bg-emerald-50 text-emerald-700">
             <CheckCircle2 className="size-7" />
           </span>
           <h1 className="mt-4 text-xl font-bold text-navy">Keluhan berhasil dikirim</h1>
@@ -88,7 +88,7 @@ export function ComplaintPage() {
     <div className="container-app py-10">
       <div className="mx-auto max-w-3xl">
         <div className="flex items-start gap-3">
-          <span className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-amber-50 text-amber-600">
+          <span className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-amber-50 text-amber-700">
             <MessageSquareWarning className="size-5" />
           </span>
           <div>
@@ -128,9 +128,9 @@ export function ComplaintPage() {
 
           <Field label="Tingkat Prioritas" htmlFor="priority" error={form.formState.errors.priority?.message} required hint="Pilih tinggi bila menyangkut pembayaran atau barang tidak dikirim.">
             <Select id="priority" {...form.register('priority')}>
-              <option value="low">Rendah — pertanyaan umum</option>
-              <option value="medium">Sedang — perlu tindak lanjut</option>
-              <option value="high">Tinggi — pembayaran/pengiriman bermasalah</option>
+              <option value="low">Rendah: pertanyaan umum</option>
+              <option value="medium">Sedang: perlu tindak lanjut</option>
+              <option value="high">Tinggi: pembayaran/pengiriman bermasalah</option>
             </Select>
           </Field>
 
@@ -157,7 +157,7 @@ export function ComplaintPage() {
           <Alert variant="info">
             <span className="inline-flex items-start gap-1.5">
               <ShieldCheck className="mt-0.5 size-3.5 shrink-0" />
-              Jangan kirim data sensitif seperti PIN, OTP, atau nomor kartu. Aplikasi ini hanya demonstrasi akademik.
+              Jangan kirim data sensitif seperti PIN, OTP, atau nomor kartu.
             </span>
           </Alert>
 

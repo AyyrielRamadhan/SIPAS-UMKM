@@ -116,7 +116,7 @@ export function OrderPage() {
           <ArrowLeft className="size-3.5" /> Kembali ke katalog
         </Link>
         <div className="flex items-center gap-2 text-[11px] text-muted-foreground">
-          <ShieldCheck className="size-3.5 text-primary" /> Transaksi simulasi akademik
+          <ShieldCheck className="size-3.5 text-primary" /> Pembayaran diverifikasi manual
         </div>
       </div>
 
@@ -198,9 +198,9 @@ export function OrderPage() {
                     </p>
                     {merchant.payment.qrisImage ? (
                       <div className="mt-2 flex items-center gap-3">
-                        <img src={merchant.payment.qrisImage} alt="QRIS toko (simulasi)" className="size-24 rounded-lg border border-border bg-white p-1" />
+                        <img src={merchant.payment.qrisImage} alt="Kode QRIS toko" width={96} height={96} className="size-24 rounded-lg border border-border bg-white p-1" />
                         <p className="text-[11px] leading-relaxed text-muted-foreground">
-                          Pindai kode QRIS simulasi. Nominal tetap <strong className="text-navy">{formatCurrency(order.total)}</strong>.
+                          Pindai kode QRIS untuk membayar. Nominal tetap <strong className="text-navy">{formatCurrency(order.total)}</strong>.
                         </p>
                       </div>
                     ) : (
@@ -292,7 +292,7 @@ export function OrderPage() {
             <ul className="mt-3 divide-y divide-border">
               {items.map((item) => (
                 <li key={item.id} className="flex items-center gap-3 py-2.5">
-                  <img src={item.image} alt={item.name} className="size-12 rounded-lg object-cover" />
+                  <img src={item.image} alt={item.name} width={48} height={48} className="size-12 rounded-lg object-cover" />
                   <div className="min-w-0 flex-1">
                     <p className="text-sm font-semibold text-navy">{item.name}</p>
                     <p className="text-xs text-muted-foreground">{item.qty} × {formatCurrency(item.price)}</p>
@@ -307,7 +307,7 @@ export function OrderPage() {
               {order.discount > 0 ? (
                 <div className="flex justify-between">
                   <dt className="text-muted-foreground">Diskon {order.promoCode ? `(${order.promoCode})` : ''}</dt>
-                  <dd className="text-emerald-600">− {formatCurrency(order.discount)}</dd>
+                  <dd className="text-emerald-700">− {formatCurrency(order.discount)}</dd>
                 </div>
               ) : null}
               <div className="flex justify-between border-t border-border pt-2 text-base">
@@ -359,7 +359,7 @@ export function OrderPage() {
           {latestPayment ? (
             <div className="rounded-xl border border-border bg-surface p-4">
               <h2 className="flex items-center gap-1.5 text-sm font-semibold text-navy"><ImageIcon className="size-4 text-primary" /> Bukti Terakhir</h2>
-              <img src={latestPayment.proofImage} alt="Bukti pembayaran terakhir" className="mt-2 w-full rounded-lg border border-border" />
+              <img src={latestPayment.proofImage} alt="Bukti pembayaran terakhir" width={640} height={480} className="mt-2 w-full rounded-lg border border-border object-contain" />
               <div className="mt-2 flex items-center justify-between text-[11px] text-muted-foreground">
                 <span>{formatDateTime(latestPayment.uploadedAt)}</span>
                 <PaymentStatusBadge status={latestPayment.status} />

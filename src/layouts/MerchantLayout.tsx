@@ -35,7 +35,7 @@ export function MerchantLayout() {
   ];
 
   return (
-    <DashboardShell navItems={navItems} roleLabel="Pemilik UMKM" subtitle="Merchant Dashboard">
+    <DashboardShell navItems={navItems} roleLabel="Pemilik UMKM" subtitle="Dashboard Toko">
       <Outlet />
     </DashboardShell>
   );

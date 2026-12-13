@@ -195,7 +195,7 @@ export function ProductDetailPage() {
               <div className="rounded-xl border border-border bg-surface p-5 text-sm leading-relaxed text-muted-foreground">
                 <p className="whitespace-pre-line">{product.description}</p>
                 <div className="mt-4 grid gap-2 border-t border-border pt-4 text-xs sm:grid-cols-2">
-                  <p>Kategori: <strong className="text-navy">{category?.name ?? '—'}</strong></p>
+                  <p>Kategori: <strong className="text-navy">{category?.name ?? '-'}</strong></p>
                   <p>Kode produk: <strong className="text-navy">{product.id.toUpperCase()}</strong></p>
                   <p>Diperbarui: <strong className="text-navy">{new Date(product.updatedAt).toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' })}</strong></p>
                   <p>Status: <strong className="text-navy">{product.isActive ? 'Dijual' : 'Tidak dijual'}</strong></p>

@@ -101,7 +101,7 @@ export function AdminCategoriesPage() {
                     <TableRow key={category.id}>
                       <TableCell>
                         <p className="text-sm font-semibold text-navy">{category.name}</p>
-                        <p className="max-w-64 truncate text-[11px] text-muted-foreground">{category.description || '—'}</p>
+                        <p className="max-w-64 truncate text-[11px] text-muted-foreground">{category.description || '-'}</p>
                       </TableCell>
                       <TableCell className="font-mono text-[11px] text-muted-foreground">{category.slug}</TableCell>
                       <TableCell className="text-right text-sm font-semibold">{total}</TableCell>

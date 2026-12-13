@@ -244,8 +244,8 @@ export function CartPage() {
               <div className="flex justify-between"><dt className="text-muted-foreground">Subtotal</dt><dd className="font-medium text-navy">{formatCurrency(subtotal)}</dd></div>
               <div className="flex justify-between">
                 <dt className="text-muted-foreground">Diskon promo</dt>
-                <dd className={discount > 0 ? 'font-semibold text-emerald-600' : 'text-muted-foreground'}>
-                  {discount > 0 ? `− ${formatCurrency(discount)}` : '—'}
+                <dd className={discount > 0 ? 'font-semibold text-emerald-700' : 'text-muted-foreground'}>
+                  {discount > 0 ? `− ${formatCurrency(discount)}` : '-'}
                 </dd>
               </div>
               <div className="flex justify-between"><dt className="text-muted-foreground">Ongkos kirim</dt><dd className="text-muted-foreground">Diatur toko</dd></div>

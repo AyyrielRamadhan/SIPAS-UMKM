@@ -208,13 +208,13 @@ export function MerchantProfilePage() {
                   value={qrisImage}
                   onChange={(value) => form.setValue('qrisImage', value)}
                   label="Unggah QRIS"
-                  hint="Gunakan gambar QRIS simulasi."
+                  hint="Unggah gambar kode QRIS toko."
                   aspect="square"
                   maxKb={400}
                 />
               </Field>
               <div className="rounded-xl border border-dashed border-border bg-muted/30 p-3 text-[11px] leading-relaxed text-muted-foreground">
-                <p className="flex items-center gap-1.5 font-semibold text-navy"><QrCode className="size-3.5 text-primary" /> QRIS simulasi</p>
+                <p className="flex items-center gap-1.5 font-semibold text-navy"><QrCode className="size-3.5 text-primary" /> Kode QRIS</p>
                 <p className="mt-1">
                   Pembeli dapat memilih transfer bank atau QRIS. Aplikasi ini tidak terhubung ke penyedia
                   pembayaran mana pun; verifikasi tetap dilakukan manual oleh pemilik toko.

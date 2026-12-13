@@ -71,7 +71,7 @@ export function Dialog({ open, onOpenChange, children, className, size = 'md' }:
           type="button"
           onClick={() => onOpenChange(false)}
           aria-label="Tutup dialog"
-          className="absolute right-3 top-3 z-10 rounded-lg p-1.5 text-muted-foreground transition-colors hover:bg-muted hover:text-navy"
+          className="absolute right-3 top-3 z-10 rounded-lg p-1.5 text-muted-foreground transition-colors hover:bg-muted hover:text-navy max-sm:flex max-sm:size-11 max-sm:items-center max-sm:justify-center max-sm:p-0"
         >
           <X className="size-4" />
         </button>

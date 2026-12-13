@@ -1,28 +1,18 @@
 import { useMemo, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { motion } from 'framer-motion';
 import {
   ArrowRight,
-  BadgeCheck,
   BarChart3,
   Boxes,
   CheckCircle2,
-  ChevronRight,
   CreditCard,
   PackageCheck,
   Search,
   ShieldCheck,
   ShoppingBag,
-  Sparkles,
   Store,
   TicketPercent,
-  TrendingUp,
-  Zap,
-  Users,
-  Award,
-  Globe,
 } from 'lucide-react';
-import { Button } from '@/components/ui/button';
 import { LinkButton } from '@/components/ui/link-button';
 import { Input } from '@/components/ui/input';
 import { Badge } from '@/components/ui/badge';
@@ -35,26 +25,41 @@ import { formatNumber } from '@/lib/utils';
 import { useAddToCart } from '@/features/cart/use-add-to-cart';
 import { useDocumentTitle } from '@/hooks';
 
-const trustItems = [
-  { icon: ShieldCheck, title: 'Terverifikasi Admin', text: 'Toko lolos peninjauan legalitas dan data usaha.', gradient: 'from-emerald-500 to-teal-600' },
-  { icon: PackageCheck, title: 'Stok Real-time', text: 'Stok ditahan 5 menit agar pesanan tidak bentrok.', gradient: 'from-blue-500 to-indigo-600' },
-  { icon: CreditCard, title: 'Pembayaran Manual', text: 'Transfer bank atau QRIS dengan verifikasi toko.', gradient: 'from-amber-500 to-orange-600' },
-  { icon: BarChart3, title: 'Laporan Otomatis', text: 'Rekap penjualan harian dan bulanan siap unduh.', gradient: 'from-violet-500 to-purple-600' },
+const capabilities = [
+  {
+    icon: Store,
+    title: 'Profil dan legalitas toko',
+    text: 'Pemilik toko mengisi data usaha, legalitas, rekening, dan jam operasional. Admin meninjau sebelum toko tampil.',
+  },
+  {
+    icon: Boxes,
+    title: 'Katalog dan stok',
+    text: 'Produk dikelola per kategori dengan stok tersedia yang dihitung dari pesanan yang masih menahan stok.',
+  },
+  {
+    icon: ShoppingBag,
+    title: 'Pesanan dan pembayaran',
+    text: 'Pembeli memesan tanpa akun, mentransfer ke rekening toko, lalu mengunggah bukti untuk diverifikasi.',
+  },
+  {
+    icon: BarChart3,
+    title: 'Laporan penjualan',
+    text: 'Rekap pesanan selesai dapat diunduh sebagai CSV atau Excel untuk pembukuan bulanan.',
+  },
 ];
 
 const steps = [
-  { icon: Store, title: 'Daftarkan toko', text: 'Lengkapi profil, legalitas, dan rekening penerima pembayaran.', color: 'bg-primary' },
-  { icon: Boxes, title: 'Unggah produk', text: 'Kelola produk, stok minimum, serta kode promo toko.', color: 'bg-emerald-500' },
-  { icon: ShoppingBag, title: 'Terima pesanan', text: 'Pembeli memesan dari katalog dan mengunggah bukti bayar.', color: 'bg-amber-500' },
-  { icon: CheckCircle2, title: 'Verifikasi & kirim', text: 'Verifikasi pembayaran, proses pesanan, lalu selesaikan.', color: 'bg-violet-500' },
+  { title: 'Daftarkan toko', text: 'Isi data usaha, legalitas, dan rekening penerima pembayaran.' },
+  { title: 'Unggah produk', text: 'Tambahkan produk, harga, kategori, dan batas stok minimum.' },
+  { title: 'Terima pesanan', text: 'Pembeli memesan dari katalog dan mengunggah bukti transfer.' },
+  { title: 'Verifikasi dan selesaikan', text: 'Cocokkan pembayaran, proses pesanan, lalu tandai selesai.' },
 ];
 
-const benefits = [
-  'Kelola produk, harga, dan stok minimum dengan peringatan otomatis.',
-  'Buat kode promo persentase atau nominal dengan kuota dan masa berlaku.',
-  'Verifikasi bukti transfer dan terbitkan struk digital otomatis.',
-  'Pantau pesanan masuk, status pemrosesan, dan riwayat pelanggan.',
-  'Unduh laporan penjualan dalam format CSV atau Excel.',
+const reportFields = [
+  'Pendapatan dan jumlah transaksi',
+  'Item terjual dan rata-rata per pesanan',
+  'Grafik harian dan enam bulan terakhir',
+  'Produk terlaris',
 ];
 
 export function LandingPage() {
@@ -81,11 +86,10 @@ export function LandingPage() {
   const featured = publicProducts.slice(0, 8);
   const activeCategories = categories.filter((category) => category.isActive);
 
-  const stats = [
-    { label: 'UMKM terverifikasi', value: formatNumber(verifiedMerchants.length), icon: Users },
-    { label: 'Produk aktif', value: formatNumber(publicProducts.length), icon: Boxes },
-    { label: 'Kategori usaha', value: formatNumber(activeCategories.length), icon: Award },
-    { label: 'Pesanan tercatat', value: formatNumber(orders.length), icon: Globe },
+  const summary = [
+    { label: 'Toko terverifikasi', value: verifiedMerchants.length, icon: Store },
+    { label: 'Produk aktif', value: publicProducts.length, icon: Boxes },
+    { label: 'Pesanan tercatat', value: orders.length, icon: ShoppingBag },
   ];
 
   const submitSearch = (event: React.FormEvent) => {
@@ -93,607 +97,308 @@ export function LandingPage() {
     navigate(`/katalog${query.trim() ? `?q=${encodeURIComponent(query.trim())}` : ''}`);
   };
 
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: { opacity: 1, transition: { staggerChildren: 0.08, delayChildren: 0.2 } },
-  };
-
-  const itemVariants = {
-    hidden: { opacity: 0, y: 24 },
-    visible: { opacity: 1, y: 0, transition: { duration: 0.5, ease: [0.25, 0.46, 0.45, 0.94] } },
-  };
-
-  const statVariants = {
-    hidden: { opacity: 0, scale: 0.9 },
-    visible: { opacity: 1, scale: 1, transition: { duration: 0.4, type: 'spring', stiffness: 100 } },
-  };
-
   return (
-    <div className="min-h-screen">
-      {/* Hero Section */}
-      <section className="relative overflow-hidden border-b border-border bg-gradient-to-b from-canvas to-surface">
-        {/* Background blobs */}
-        <div className="absolute inset-0 overflow-hidden pointer-events-none">
-          <motion.div
-            className="absolute -right-40 -top-40 size-[32rem] rounded-full bg-primary/8 blur-3xl"
-            animate={{ x: [0, 30, 0], y: [0, -20, 0] }}
-            transition={{ duration: 20, repeat: Infinity, ease: 'linear' }}
-          />
-          <motion.div
-            className="absolute -bottom-60 left-1/3 size-[28rem] rounded-full bg-accent/5 blur-3xl"
-            animate={{ x: [0, -25, 0], y: [0, 15, 0] }}
-            transition={{ duration: 25, repeat: Infinity, ease: 'linear', delay: 5 }}
-          />
-          <motion.div
-            className="absolute top-1/2 right-1/4 size-[20rem] rounded-full bg-violet-500/5 blur-3xl"
-            animate={{ scale: [1, 1.15, 1] }}
-            transition={{ duration: 18, repeat: Infinity, ease: 'easeInOut' }}
-          />
-          {/* Noise texture overlay */}
-          <div className="absolute inset-0 opacity-[0.03]" style={{ backgroundImage: 'url("data:image/svg+xml,%3Csvg viewBox=%220 0 256 256%22 xmlns=%22http://www.w3.org/2000/svg%22%3E%3Cfilter id=%22noise%22%3E%3CfeTurbulence type=%22fractalNoise%22 baseFrequency=%220.9%22 numOctaves=%224%22 stitchTiles=%22stitch%22/%3E%3C/filter%3E%3Crect width=%22100%25%22 height=%22100%25%22 filter=%22url(%23noise)%22/%3E%3C/svg%3E")' }} />
-        </div>
-
-        <div className="container-app relative grid gap-10 lg:grid-cols-[1.08fr_0.92fr] lg:items-center lg:gap-14 py-16 sm:py-20 xl:py-28">
-          {/* Left: Copy */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, ease: [0.25, 0.46, 0.45, 0.94] }}
-          >
-            <Badge tone="accent" size="lg" className="gap-2 mb-6 inline-flex" whileHover={{ scale: 1.02 }}>
-              <motion.span
-                animate={{ rotate: [0, 10, -10, 0] }}
-                transition={{ duration: 2, repeat: Infinity }}
-                className="inline-block"
-              >
-                <Sparkles className="size-4" />
-              </motion.span>
-              Platform pemasaran &amp; operasional UMKM
-            </Badge>
-
-            <h1 className="text-3xl sm:text-4xl lg:text-5xl xl:text-[3.5rem] font-extrabold leading-[1.05] tracking-tighter text-navy max-w-2xl">
-              Kelola usaha kecil Anda
-              <br />
-              <span className="text-gradient block">lebih rapi dan terukur.</span>
+    <div>
+      <section className="border-b border-border bg-surface">
+        <div className="container-app grid gap-10 py-14 sm:py-16 lg:grid-cols-[1.05fr_0.95fr] lg:items-center lg:gap-14 lg:py-20">
+          <div>
+            <h1 className="max-w-2xl text-3xl font-extrabold leading-[1.1] tracking-tight text-navy sm:text-4xl lg:text-5xl">
+              Kelola toko Anda dari etalase sampai laporan.
             </h1>
-
-            <p className="mt-5 max-w-xl text-base sm:text-lg leading-relaxed text-muted-foreground">
-              SIPAS-UMKM menyatukan profil toko, katalog produk, stok, promo, pesanan, verifikasi
-              pembayaran, dan laporan penjualan dalam satu dashboard yang mudah dipakai.
+            <p className="mt-5 max-w-xl text-base leading-relaxed text-muted-foreground sm:text-lg">
+              SIPAS-UMKM menyatukan profil toko, katalog produk, stok, kode promo, pesanan,
+              verifikasi pembayaran, dan laporan penjualan dalam satu dashboard.
             </p>
 
-            {/* Search + CTA */}
-            <form onSubmit={submitSearch} className="mt-8 flex flex-col sm:flex-row gap-3 max-w-xl">
+            <form onSubmit={submitSearch} className="mt-8 flex max-w-xl flex-col gap-3 sm:flex-row">
               <div className="relative flex-1">
                 <Search className="pointer-events-none absolute left-4 top-1/2 size-5 -translate-y-1/2 text-muted-foreground" />
                 <Input
                   value={query}
                   onChange={(event) => setQuery(event.target.value)}
-                  placeholder="Cari produk, misalnya kopi atau batik…"
-                  className="h-14 pl-12 text-base"
+                  placeholder="Cari produk atau nama toko"
+                  className="h-12 pl-11"
                   aria-label="Cari produk"
                 />
               </div>
-              <motion.button
+              <button
                 type="submit"
-                whileHover={{ scale: 1.02 }}
-                whileTap={{ scale: 0.98 }}
-                className="shrink-0 h-14 px-8 text-base font-semibold rounded-xl bg-primary text-white transition-all hover:shadow-[0_8px_24px_-8px_rgb(49_87_213/0.5)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
+                className="inline-flex h-12 shrink-0 items-center justify-center gap-2 rounded-lg bg-primary px-6 text-sm font-semibold text-white transition-colors hover:bg-primary-600"
               >
-                Cari Produk
-                <ArrowRight className="ml-2 size-5 inline-block" />
-              </motion.button>
+                Cari produk
+                <ArrowRight className="size-4" />
+              </button>
             </form>
 
-            {/* Popular tags */}
-            <div className="mt-6 flex flex-wrap items-center gap-2 text-sm text-muted-foreground">
-              <span className="font-semibold text-navy">Populer:</span>
-              {['Kopi', 'Batik', 'Kerajinan', 'Kuliner'].map((tag, i) => (
-                <motion.button
-                  key={tag}
-                  type="button"
-                  onClick={() => navigate(`/katalog?q=${tag}`)}
-                  initial={{ opacity: 0, scale: 0.9 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  transition={{ delay: 0.3 + i * 0.05 }}
-                  whileHover={{ scale: 1.05, y: -2 }}
-                  className="rounded-full border border-border bg-surface px-3 py-1.5 font-medium transition-all hover:border-primary/50 hover:text-primary hover:bg-primary-50"
+            <div className="mt-6 flex flex-wrap items-center gap-2 text-sm">
+              <span className="font-medium text-navy">Kategori:</span>
+              {activeCategories.slice(0, 4).map((category) => (
+                <Link
+                  key={category.id}
+                  to={`/katalog?kategori=${category.id}`}
+                  className="rounded-full border border-border bg-canvas px-3 py-1.5 text-xs font-medium text-navy transition-colors hover:border-primary/40 hover:text-primary"
                 >
-                  {tag}
-                </motion.button>
+                  {category.name}
+                </Link>
               ))}
             </div>
 
-            {/* Trust indicators */}
-            <div className="mt-8 flex flex-wrap items-center gap-4 sm:gap-6 text-sm text-muted-foreground">
-              {[
-                { icon: BadgeCheck, text: 'Tanpa biaya pendaftaran' },
-                { icon: ShieldCheck, text: 'Data tersimpan lokal' },
-                { icon: TrendingUp, text: 'Laporan siap ekspor' },
-                { icon: Zap, text: 'Akses instan' },
-              ].map((item, i) => (
-                <motion.span
-                  key={item.text}
-                  initial={{ opacity: 0, y: 10 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 0.4 + i * 0.06 }}
-                  className="inline-flex items-center gap-2"
-                >
-                  <item.icon className="size-5 text-primary" />
-                  <span className="font-medium text-navy">{item.text}</span>
-                </motion.span>
-              ))}
+            <div className="mt-8 flex flex-wrap gap-x-6 gap-y-3 border-t border-border pt-6 text-sm text-muted-foreground">
+              <span className="inline-flex items-center gap-2">
+                <ShieldCheck className="size-4 text-primary" /> Verifikasi toko oleh admin
+              </span>
+              <span className="inline-flex items-center gap-2">
+                <PackageCheck className="size-4 text-primary" /> Stok dihitung dari pesanan aktif
+              </span>
+              <span className="inline-flex items-center gap-2">
+                <CreditCard className="size-4 text-primary" /> Pembayaran diverifikasi manual
+              </span>
             </div>
-          </motion.div>
+          </div>
 
-          {/* Right: Dashboard Preview */}
-          <motion.div
-            initial={{ opacity: 0, scale: 0.95, y: 30 }}
-            animate={{ opacity: 1, scale: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.15, ease: [0.25, 0.46, 0.45, 0.94] }}
-            className="relative"
-          >
-            {/* Floating notification badge */}
-            <motion.div
-              className="absolute -top-4 -right-4 hidden lg:flex"
-              animate={{ y: [0, -8, 0], boxShadow: ['0 4px 16px -4px rgb(16 185 129/0.4)', '0 12px 32px -8px rgb(16 185 129/0.6)', '0 4px 16px -4px rgb(16 185 129/0.4)'] }}
-              transition={{ duration: 2, repeat: Infinity }}
-            >
-              <div className="flex items-center gap-2 rounded-xl bg-emerald-500/10 border border-emerald-500/20 px-3 py-2 shadow-lg backdrop-blur-sm">
-                <motion.span
-                  animate={{ scale: [1, 1.2, 1] }}
-                  transition={{ duration: 1.5, repeat: Infinity }}
-                  className="flex size-7 items-center justify-center rounded-full bg-emerald-500 text-white"
-                >
-                  <CheckCircle2 className="size-4" />
-                </motion.span>
-                <div className="text-left">
-                  <p className="text-xs font-bold text-emerald-700">Pembayaran terverifikasi</p>
-                  <p className="text-[10px] text-emerald-600">Struk digital diterbitkan</p>
-                </div>
+          <div className="rounded-2xl border border-border bg-canvas p-5 sm:p-6">
+            <div className="flex items-start justify-between gap-4">
+              <div>
+                <p className="text-sm font-semibold text-navy">Ringkasan platform</p>
+                <p className="mt-0.5 text-xs text-muted-foreground">Data yang tampil diambil langsung dari aplikasi.</p>
               </div>
-            </motion.div>
+              <div className="flex items-end gap-1" aria-hidden="true">
+                <span className="h-3 w-1.5 rounded-sm bg-primary" />
+                <span className="h-5 w-1.5 rounded-sm bg-primary" />
+                <span className="h-7 w-1.5 rounded-sm bg-accent" />
+              </div>
+            </div>
 
-            <div className="relative overflow-hidden rounded-2xl border border-border/50 bg-white/80 backdrop-blur-lg shadow-[0_32px_80px_-40px_rgb(20_33_61/0.35)] p-5 sm:p-6">
-              {/* Header */}
-              <div className="flex items-center justify-between border-b border-border/50 pb-4 mb-5">
-                <div className="flex items-center gap-3">
-                  <motion.div
-                    whileHover={{ rotate: 12, scale: 1.1 }}
-                    className="flex size-10 items-center justify-center rounded-xl bg-gradient-to-br from-primary to-primary/70 text-white shadow-lg"
-                  >
-                    <Store className="size-5" />
-                  </motion.div>
-                  <div>
-                    <p className="text-sm font-bold text-navy">Ringkasan Toko</p>
-                    <p className="text-[11px] text-muted-foreground">Dapur Berkah · Terverifikasi</p>
+            {verifiedMerchants.length > 0 ? (
+              <div className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-3">
+                {summary.map((item) => (
+                  <div key={item.label} className="rounded-xl border border-border bg-surface p-4">
+                    <span className="flex size-9 items-center justify-center rounded-lg bg-primary-50 text-primary">
+                      <item.icon className="size-4" />
+                    </span>
+                    <p className="mt-3 text-2xl font-bold tracking-tight text-navy">{formatNumber(item.value)}</p>
+                    <p className="mt-0.5 text-xs text-muted-foreground">{item.label}</p>
                   </div>
-                </div>
-                <Badge tone="success" className="text-xs">Aktif</Badge>
-              </div>
-
-              {/* Stats Grid */}
-              <motion.div
-                variants={containerVariants}
-                className="grid grid-cols-2 gap-3 mb-5"
-              >
-                {[
-                  { label: 'Penjualan bulan ini', value: 'Rp 4,8 jt', tone: 'bg-primary-50 text-primary', icon: TrendingUp },
-                  { label: 'Pesanan selesai', value: '36', tone: 'bg-emerald-50 text-emerald-600', icon: PackageCheck },
-                  { label: 'Menunggu verifikasi', value: '2', tone: 'bg-amber-50 text-amber-600', icon: CreditCard },
-                  { label: 'Stok menipis', value: '1 produk', tone: 'bg-red-50 text-red-600', icon: BadgeCheck },
-                ].map((item, i) => (
-                  <motion.div
-                    key={item.label}
-                    variants={itemVariants}
-                    className="group relative rounded-xl border border-border/50 p-4 transition-all hover:border-primary/30 hover:shadow-[0_12px_32px_-12px_rgb(49_87_213/0.25)] hover:-translate-y-1"
-                    whileHover={{ y: -4, boxShadow: '0 20px 40px -20px rgb(20 33 61 / 0.3)' }}
-                  >
-                    <div className="flex items-center gap-2 mb-2">
-                      <span className={`inline-flex rounded-md px-2 py-1 text-[9px] font-bold uppercase tracking-wider ${item.tone}`}>
-                        {item.label}
-                      </span>
-                    </div>
-                    <motion.p
-                      initial={{ opacity: 0, y: 10 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      transition={{ delay: 0.3 + i * 0.08, type: 'spring', stiffness: 80 }}
-                      className="text-xl font-extrabold text-navy"
-                    >
-                      {item.value}
-                    </motion.p>
-                    <motion.div
-                      className="absolute bottom-3 right-3 opacity-0 group-hover:opacity-100 transition-opacity"
-                    >
-                      <item.icon className="size-4 text-primary/50" />
-                    </motion.div>
-                  </motion.div>
                 ))}
-              </motion.div>
-
-              {/* Sparkline Chart */}
-              <div className="rounded-xl border border-border/50 p-4 mb-4">
-                <div className="flex items-center justify-between text-xs mb-3">
-                  <span className="font-semibold text-navy">Tren penjualan 7 hari</span>
-                  <motion.span
-                    animate={{ scale: [1, 1.05, 1] }}
-                    transition={{ duration: 2, repeat: Infinity }}
-                    className="text-emerald-600 font-bold"
-                  >
-                    +18,4%
-                  </motion.span>
-                </div>
-                <div className="flex h-24 items-end gap-2">
-                  {[38, 54, 44, 68, 58, 82, 92].map((height, index) => (
-                    <motion.div
-                      key={index}
-                      initial={{ height: 0, opacity: 0 }}
-                      animate={{ height: `${height}%`, opacity: 1 }}
-                      transition={{ delay: 0.4 + index * 0.1, duration: 0.6, type: 'spring', stiffness: 100 }}
-                      className="flex-1 rounded-t bg-gradient-to-t from-primary/20 via-primary/60 to-primary"
-                      style={{ minHeight: '4px' }}
-                    />
-                  ))}
-                </div>
               </div>
+            ) : null}
 
-              {/* Promo badge */}
-              <motion.div
-                whileHover={{ x: 4 }}
-                className="flex items-center gap-3 rounded-xl bg-gradient-to-r from-primary-50 to-primary-100 border border-primary/20 p-3.5"
-              >
-                <motion.div
-                  animate={{ rotate: [0, -5, 5, 0] }}
-                  transition={{ duration: 3, repeat: Infinity }}
-                  className="flex size-9 items-center justify-center rounded-lg bg-primary text-white"
-                >
-                  <TicketPercent className="size-5" />
-                </motion.div>
-                <div className="flex-1">
-                  <p className="text-sm font-semibold text-navy">Kode <strong>HEMAT10</strong> aktif untuk pelanggan baru</p>
-                  <p className="text-[11px] text-primary/80">Diskon 10% minimal belanja Rp 50.000</p>
+            <div className="mt-4 rounded-xl border border-border bg-surface p-4">
+              {verifiedMerchants.length === 0 ? (
+                <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+                  <p className="text-sm leading-relaxed text-muted-foreground">
+                    Belum ada toko yang terdaftar. Daftarkan toko pertama untuk mulai mengisi katalog.
+                  </p>
+                  <LinkButton to="/daftar" size="sm" className="shrink-0">
+                    Daftarkan toko
+                  </LinkButton>
                 </div>
-                <ChevronRight className="size-5 text-primary/60 shrink-0" />
-              </motion.div>
+              ) : (
+                <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+                  <p className="text-sm leading-relaxed text-muted-foreground">
+                    {publicProducts.length === 0
+                      ? 'Toko sudah terdaftar. Produk akan muncul di etalase setelah diunggah dan toko diverifikasi.'
+                      : 'Etalase publik menampilkan produk dari toko yang sudah diverifikasi admin.'}
+                  </p>
+                  <LinkButton to="/katalog" size="sm" variant="outline" className="shrink-0">
+                    Lihat etalase
+                  </LinkButton>
+                </div>
+              )}
             </div>
-          </motion.div>
+          </div>
         </div>
       </section>
 
-      {/* Stats Bar */}
-      <motion.section
-        initial={{ opacity: 0 }}
-        whileInView={{ opacity: 1 }}
-        viewport={{ once: true, margin: '-100px' }}
-        className="border-b border-border bg-surface"
-      >
-        <div className="container-app grid grid-cols-2 gap-4 py-8 sm:grid-cols-4">
-          {stats.map((stat, i) => (
-            <motion.div
-              key={stat.label}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: i * 0.1 }}
-              className="text-center sm:text-left group"
-            >
-              <motion.div
-                whileHover={{ scale: 1.1, rotate: 3 }}
-                className="inline-flex size-12 items-center justify-center rounded-xl bg-primary-50 text-primary mb-3 group-hover:bg-primary group-hover:text-white transition-all"
-              >
-                <stat.icon className="size-6" />
-              </motion.div>
-              <motion.p
-                initial={{ opacity: 0 }}
-                whileInView={{ opacity: 1 }}
-                viewport={{ once: true }}
-                transition={{ delay: 0.2 }}
-                className="text-3xl sm:text-4xl font-extrabold tracking-tight text-navy"
-              >
-                {stat.value}
-              </motion.p>
-              <p className="mt-1 text-sm font-medium text-muted-foreground">{stat.label}</p>
-            </motion.div>
-          ))}
-        </div>
-      </motion.section>
-
-      {/* Trust Items */}
-      <motion.section
-        initial={{ opacity: 0 }}
-        whileInView={{ opacity: 1 }}
-        viewport={{ once: true, margin: '-100px' }}
-        className="bg-surface"
-      >
-        <div className="container-app py-12 sm:py-16">
+      <section className="bg-canvas">
+        <div className="container-app py-14 sm:py-16">
           <SectionHeading
-            eyebrow="Kenapa SIPAS-UMKM"
-            title="Dibangun untuk kebutuhan UMKM modern"
-            description="Fitur-fitur inti yang membantu toko Anda tumbuh tanpa kerumitan teknis."
+            align="left"
+            title="Yang bisa dikerjakan di SIPAS-UMKM"
+            description="Empat bagian utama, dari pendaftaran toko sampai laporan yang siap diunduh."
           />
-          <motion.div
-            variants={containerVariants}
-            className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4"
-          >
-            {trustItems.map((item, i) => (
-              <motion.div
-                key={item.title}
-                variants={itemVariants}
-                whileHover={{ y: -8, boxShadow: '0 24px 48px -24px rgb(20 33 61 / 0.3)' }}
-                className="group relative rounded-2xl border border-border/50 bg-white/60 backdrop-blur-sm p-5 sm:p-6 transition-all hover:border-transparent hover:shadow-[0_20px_40px_-20px_rgb(20_33_61/0.2)]"
-              >
-                <motion.div
-                  whileHover={{ scale: 1.1, rotate: 6 }}
-                  className="relative flex size-12 items-center justify-center rounded-xl mb-4 overflow-hidden"
-                  style={{ background: `linear-gradient(135deg, ${item.gradient})` }}
-                >
-                  <item.icon className="size-7 text-white" />
-                  <div className="absolute inset-0 bg-gradient-to-tr from-white/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
-                </motion.div>
-                <h3 className="text-base font-bold text-navy">{item.title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{item.text}</p>
-              </motion.div>
-            ))}
-          </motion.div>
-        </div>
-      </motion.section>
+          <div className="mt-8 grid gap-4 lg:grid-cols-[1.1fr_1fr]">
+            <div className="rounded-2xl border border-border bg-surface p-6 sm:p-8">
+              <span className="flex size-12 items-center justify-center rounded-xl bg-primary-50 text-primary">
+                <Store className="size-6" />
+              </span>
+              <h3 className="mt-5 text-xl font-bold tracking-tight text-navy">
+                Satu profil toko untuk semua saluran penjualan
+              </h3>
+              <p className="mt-2 max-w-lg text-sm leading-relaxed text-muted-foreground">
+                Data usaha, legalitas, rekening, dan jam operasional tersimpan di satu tempat.
+                Setelah admin memverifikasi, profil toko dan produknya tampil di katalog publik
+                dengan tautan kontak WhatsApp.
+              </p>
+              <Link to="/daftar" className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-primary hover:underline">
+                Mulai daftarkan toko <ArrowRight className="size-4" />
+              </Link>
+            </div>
 
-      {/* Categories */}
-      <motion.section
-        initial={{ opacity: 0 }}
-        whileInView={{ opacity: 1 }}
-        viewport={{ once: true, margin: '-100px' }}
-        className="bg-canvas"
-      >
-        <div className="container-app py-12 sm:py-16">
+            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
+              {capabilities.slice(1).map((item) => (
+                <div key={item.title} className="rounded-xl border border-border bg-surface p-5">
+                  <span className="flex size-9 items-center justify-center rounded-lg bg-muted text-navy">
+                    <item.icon className="size-4" />
+                  </span>
+                  <h3 className="mt-4 text-sm font-semibold text-navy">{item.title}</h3>
+                  <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">{item.text}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="border-y border-border bg-surface">
+        <div className="container-app py-14 sm:py-16">
           <SectionHeading
-            eyebrow="Kategori"
-            title="Temukan produk berdasarkan jenis usaha"
-            description="Enam kategori utama untuk memudahkan pembeli menjelajah etalase UMKM."
-            action={<TextLink to="/katalog">Lihat semua produk</TextLink>}
+            align="left"
+            title="Kategori usaha"
+            description="Enam kategori disiapkan agar pembeli lebih mudah menemukan produk."
           />
-          <motion.div
-            variants={containerVariants}
-            className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6"
-          >
-            {activeCategories.map((category, i) => {
+          <div className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
+            {activeCategories.map((category) => {
               const count = publicProducts.filter((product) => product.categoryId === category.id).length;
               return (
                 <Link
                   key={category.id}
                   to={`/katalog?kategori=${category.id}`}
-                  className="group relative rounded-2xl border border-border/50 bg-white/60 backdrop-blur-sm p-5 transition-all hover:-translate-y-1 hover:border-primary/30 hover:shadow-[0_20px_40px_-20px_rgb(49_87_213/0.25)]"
+                  className="group rounded-xl border border-border bg-canvas p-4 transition-colors hover:border-primary/40"
                 >
-                  <motion.div
-                    whileHover={{ scale: 1.1, rotate: 4 }}
-                    className="flex size-11 items-center justify-center rounded-xl bg-primary-50 text-primary mb-3 group-hover:bg-primary group-hover:text-white transition-all"
-                  >
-                    <Boxes className="size-6" />
-                  </motion.div>
-                  <h3 className="text-sm font-semibold text-navy">{category.name}</h3>
-                  <p className="mt-1 text-[11px] text-muted-foreground">{count} produk</p>
-                  <motion.div
-                    className="absolute bottom-0 left-0 right-0 h-0.5 bg-primary scale-x-0 origin-left group-hover:scale-x-100 transition-transform duration-300"
-                  />
+                  <span className="flex size-9 items-center justify-center rounded-lg bg-surface text-primary">
+                    <Boxes className="size-4" />
+                  </span>
+                  <h3 className="mt-3 text-sm font-semibold text-navy group-hover:text-primary">{category.name}</h3>
+                  <p className="mt-0.5 text-xs text-muted-foreground">{count} produk</p>
                 </Link>
               );
             })}
-          </motion.div>
+          </div>
         </div>
-      </motion.section>
+      </section>
 
-      {/* Featured Products */}
-      <motion.section
-        initial={{ opacity: 0 }}
-        whileInView={{ opacity: 1 }}
-        viewport={{ once: true, margin: '-100px' }}
-        className="bg-surface"
-      >
-        <div className="container-app py-12 sm:py-16">
+      <section className="bg-canvas">
+        <div className="container-app py-14 sm:py-16">
           <SectionHeading
-            eyebrow="Etalase pilihan"
-            title="Produk terbaru dari UMKM terverifikasi"
-            description="Semua toko telah melewati verifikasi admin. Stok ditampilkan berdasarkan ketersediaan nyata."
-            action={<TextLink to="/katalog">Jelajahi katalog</TextLink>}
+            align="left"
+            title="Etalase terbaru"
+            description="Produk dari toko yang sudah lolos verifikasi admin."
+            action={<TextLink to="/katalog">Lihat semua produk</TextLink>}
           />
-          <motion.div
-            variants={containerVariants}
-            className="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5"
-          >
-            {featured.map((product, i) => {
-              const merchant = merchants.find((item) => item.id === product.merchantId);
-              const category = categories.find((item) => item.id === product.categoryId);
-              return (
-                <motion.div
-                  key={product.id}
-                  variants={itemVariants}
-                  whileHover={{ y: -8, boxShadow: '0 32px 64px -32px rgb(20 33 61 / 0.3)' }}
-                  className="group"
-                >
-                  <ProductCard
-                    product={product}
-                    merchant={merchant}
-                    category={category}
-                    available={available.get(product.id) ?? 0}
-                    onAdd={() => add(product.id)}
-                  />
-                </motion.div>
-              );
-            })}
-          </motion.div>
           {featured.length === 0 ? (
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              className="rounded-2xl border-2 border-dashed border-border/50 bg-surface py-16 text-center"
-            >
-              <Boxes className="mx-auto size-12 text-muted-foreground/50 mb-4" />
-              <p className="text-lg font-medium text-navy">Belum ada produk yang tampil</p>
-              <p className="mt-1 text-sm text-muted-foreground">Daftarkan toko atau atur ulang data demo untuk memulai.</p>
-            </motion.div>
-          ) : null}
-        </div>
-      </motion.section>
-
-      {/* Steps */}
-      <motion.section
-        initial={{ opacity: 0 }}
-        whileInView={{ opacity: 1 }}
-        viewport={{ once: true, margin: '-100px' }}
-        id="cara-kerja"
-        className="border-y border-border bg-canvas"
-      >
-        <div className="container-app py-14 sm:py-20">
-          <SectionHeading
-            eyebrow="Cara kerja"
-            title="Empat langkah dari pendaftaran sampai laporan"
-            description="Alur sederhana yang dirancang mengikuti proses bisnis UMKM sehari-hari."
-          />
-          <motion.div
-            variants={containerVariants}
-            className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4"
-          >
-            {steps.map((step, index) => (
-              <motion.div
-                key={step.title}
-                variants={itemVariants}
-                whileHover={{ y: -8, boxShadow: '0 24px 48px -24px rgb(20 33 61 / 0.25)' }}
-                className="relative group rounded-2xl border border-border/50 bg-white/60 backdrop-blur-sm p-6 transition-all"
-              >
-                <motion.span
-                  className="absolute right-6 top-6 text-4xl font-extrabold text-primary/5"
-                  animate={{ opacity: [0.3, 0.6, 0.3] }}
-                  transition={{ duration: 3, repeat: Infinity }}
-                >
-                  0{index + 1}
-                </motion.span>
-                <motion.div
-                  whileHover={{ scale: 1.1, rotate: 8 }}
-                  className={`flex size-12 items-center justify-center rounded-xl ${step.color} text-white mb-5 shadow-lg`}
-                >
-                  <step.icon className="size-6" />
-                </motion.div>
-                <h3 className="text-base font-bold text-navy">{step.title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{step.text}</p>
-                <motion.div
-                  className="absolute bottom-0 left-0 right-0 h-0.5 bg-primary scale-x-0 origin-left group-hover:scale-x-100 transition-transform duration-500"
+            <div className="mt-8 rounded-2xl border border-dashed border-border bg-surface px-6 py-14 text-center">
+              <span className="mx-auto flex size-14 items-center justify-center rounded-2xl bg-muted text-muted-foreground">
+                <Boxes className="size-6" />
+              </span>
+              <h3 className="mt-4 text-base font-semibold text-navy">Belum ada produk di etalase</h3>
+              <p className="mx-auto mt-1 max-w-md text-sm leading-relaxed text-muted-foreground">
+                Daftarkan toko, unggah produk pertama, lalu tunggu verifikasi admin. Setelah itu
+                produk akan muncul di halaman ini.
+              </p>
+              <LinkButton to="/daftar" className="mt-5">
+                Daftarkan toko
+              </LinkButton>
+            </div>
+          ) : (
+            <div className="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+              {featured.map((product) => (
+                <ProductCard
+                  key={product.id}
+                  product={product}
+                  merchant={merchants.find((item) => item.id === product.merchantId)}
+                  category={categories.find((item) => item.id === product.categoryId)}
+                  available={available.get(product.id) ?? 0}
+                  onAdd={() => add(product.id)}
                 />
-              </motion.div>
-            ))}
-          </motion.div>
+              ))}
+            </div>
+          )}
         </div>
-      </motion.section>
+      </section>
 
-      {/* CTA Section */}
-      <motion.section
-        initial={{ opacity: 0 }}
-        whileInView={{ opacity: 1 }}
-        viewport={{ once: true, margin: '-100px' }}
-        className="bg-surface"
-      >
-        <div className="container-app py-14 sm:py-20">
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="grid items-center gap-10 rounded-2xl border border-border/50 bg-white/80 backdrop-blur-lg p-6 sm:p-10 lg:grid-cols-2 lg:gap-14"
-          >
+      <section className="border-y border-border bg-surface">
+        <div className="container-app py-14 sm:py-16">
+          <SectionHeading
+            align="left"
+            title="Alur kerja"
+            description="Empat langkah yang mengikuti proses bisnis toko sehari-hari."
+          />
+          <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {steps.map((step, index) => (
+              <div key={step.title} className="rounded-xl border border-border bg-canvas p-5">
+                <span className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-primary">
+                  <span className="flex size-6 items-center justify-center rounded-md bg-primary-50 text-[11px]">
+                    {index + 1}
+                  </span>
+                  Langkah {index + 1}
+                </span>
+                <h3 className="mt-3 text-sm font-semibold text-navy">{step.title}</h3>
+                <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">{step.text}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="bg-canvas">
+        <div className="container-app py-14 sm:py-16">
+          <div className="grid gap-8 lg:grid-cols-2 lg:items-center lg:gap-14">
             <div>
-              <p className="text-xs font-bold uppercase tracking-[0.18em] text-primary">Untuk pemilik UMKM</p>
-              <h2 className="mt-2 text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tighter text-navy leading-[1.1]">
-                Satu dashboard untuk semua kebutuhan operasional toko.
-              </h2>
-              <ul className="mt-6 space-y-4">
-                {benefits.map((item, i) => (
-                  <motion.li
-                    key={item}
-                    initial={{ opacity: 0, x: -20 }}
-                    whileInView={{ opacity: 1, x: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ delay: 0.2 + i * 0.08 }}
-                    className="flex items-start gap-3 text-sm text-muted-foreground"
-                  >
-                    <motion.div
-                      whileHover={{ scale: 1.2, rotate: 12 }}
-                      className="mt-0.5 shrink-0 flex size-5 items-center justify-center rounded-full bg-emerald-100 text-emerald-600"
-                    >
-                      <CheckCircle2 className="size-3" />
-                    </motion.div>
-                    <span className="leading-relaxed">{item}</span>
-                  </motion.li>
+              <SectionHeading
+                align="left"
+                title="Untuk pemilik UMKM"
+                description="Semua yang dibutuhkan untuk mencatat penjualan tanpa spreadsheet terpisah."
+              />
+              <ul className="mt-6 space-y-3">
+                {[
+                  'Kelola produk, harga, dan stok minimum dengan peringatan otomatis.',
+                  'Buat kode promo persentase atau nominal dengan kuota dan masa berlaku.',
+                  'Verifikasi bukti transfer dan terbitkan struk digital.',
+                  'Pantau pesanan masuk dan status pemrosesannya.',
+                  'Unduh laporan penjualan dalam format CSV atau Excel.',
+                ].map((item) => (
+                  <li key={item} className="flex items-start gap-3 text-sm leading-relaxed text-muted-foreground">
+                    <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-primary" />
+                    {item}
+                  </li>
                 ))}
               </ul>
-              <div className="mt-8 flex flex-wrap gap-3">
-                <motion.button
-                  whileHover={{ scale: 1.02 }}
-                  whileTap={{ scale: 0.98 }}
-                  className="px-6 py-3 font-semibold rounded-xl bg-primary text-white transition-all hover:shadow-[0_12px_32px_-12px_rgb(49_87_213/0.5)]"
-                  onClick={() => navigate('/daftar')}
-                >
-                  Daftarkan Toko
-                  <ArrowRight className="ml-2 size-5 inline-block" />
-                </motion.button>
-                <motion.button
-                  whileHover={{ scale: 1.02 }}
-                  whileTap={{ scale: 0.98 }}
-                  className="px-6 py-3 font-semibold rounded-xl border-2 border-border bg-surface text-navy hover:border-primary/50 hover:text-primary hover:bg-primary-50 transition-all"
-                  onClick={() => navigate('/auth/login')}
-                >
-                  Coba Akun Demo
-                </motion.button>
+              <div className="mt-6 flex flex-wrap gap-3">
+                <LinkButton to="/daftar">Daftarkan toko</LinkButton>
+                <LinkButton to="/auth/login" variant="outline">Masuk ke dashboard</LinkButton>
               </div>
             </div>
 
-            <div className="relative rounded-2xl border border-border/50 bg-gradient-to-br from-canvas to-surface p-6">
-              <div className="flex items-center justify-between mb-5">
-                <h3 className="text-sm font-semibold text-navy">Contoh laporan penjualan</h3>
-                <Badge tone="success" className="text-xs">CSV / XLSX</Badge>
+            <div className="rounded-2xl border border-border bg-surface p-6 sm:p-8">
+              <div className="flex items-start justify-between gap-4">
+                <div>
+                  <h3 className="text-base font-semibold text-navy">Isi laporan penjualan</h3>
+                  <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
+                    Laporan dihitung dari pesanan berstatus selesai. Angka baru muncul setelah ada
+                    transaksi yang benar-benar diterima pembeli.
+                  </p>
+                </div>
+                <Badge tone="muted" className="shrink-0">CSV / XLSX</Badge>
               </div>
-              <motion.div
-                initial={{ opacity: 0 }}
-                whileInView={{ opacity: 1 }}
-                viewport={{ once: true }}
-                className="space-y-3"
-              >
-                {[
-                  { label: 'Senin', value: 68, total: 'Rp 860.000' },
-                  { label: 'Selasa', value: 44, total: 'Rp 540.000' },
-                  { label: 'Rabu', value: 82, total: 'Rp 1.120.000' },
-                  { label: 'Kamis', value: 56, total: 'Rp 720.000' },
-                  { label: 'Jumat', value: 94, total: 'Rp 1.480.000' },
-                  { label: 'Sabtu', value: 76, total: 'Rp 1.050.000' },
-                  { label: 'Minggu', value: 52, total: 'Rp 680.000' },
-                ].map((row, i) => (
-                  <motion.div
-                    key={row.label}
-                    initial={{ opacity: 0, width: 0 }}
-                    whileInView={{ opacity: 1, width: '100%' }}
-                    viewport={{ once: true }}
-                    transition={{ delay: 0.3 + i * 0.08, duration: 0.5 }}
-                    className="flex items-center gap-4"
-                  >
-                    <span className="w-16 text-xs font-medium text-muted-foreground">{row.label}</span>
-                    <div className="h-3 flex-1 overflow-hidden rounded-full bg-muted">
-                      <motion.div
-                        initial={{ width: 0 }}
-                        whileInView={{ width: `${row.value}%` }}
-                        viewport={{ once: true }}
-                        transition={{ delay: 0.4 + i * 0.08, duration: 0.8, type: 'spring', stiffness: 80 }}
-                        className="h-full rounded-full bg-gradient-to-r from-primary via-primary to-primary/70"
-                      />
-                    </div>
-                    <span className="w-28 text-right text-xs font-semibold text-navy">{row.total}</span>
-                  </motion.div>
+              <ul className="mt-5 divide-y divide-border rounded-xl border border-border">
+                {reportFields.map((field) => (
+                  <li key={field} className="flex items-center gap-3 px-4 py-3 text-sm text-navy">
+                    <span className="flex size-7 items-center justify-center rounded-md bg-muted">
+                      <BarChart3 className="size-3.5 text-primary" />
+                    </span>
+                    {field}
+                  </li>
                 ))}
-              </motion.div>
-              <div className="mt-5 rounded-lg bg-primary-50 p-3 text-xs leading-relaxed text-primary">
-                Laporan dihitung dari pesanan berstatus <strong>Selesai</strong>, sehingga angka pendapatan
-                konsisten dengan pesanan yang benar-benar diterima pembeli.
+              </ul>
+              <div className="mt-4 flex items-center gap-2 rounded-lg bg-primary-50 px-3 py-2.5 text-xs leading-relaxed text-primary">
+                <TicketPercent className="size-4 shrink-0" />
+                Kode promo dan diskon ikut tercatat pada pesanan yang memakainya.
               </div>
             </div>
-          </motion.div>
+          </div>
         </div>
-      </motion.section>
+      </section>
 
       <PublicCtaBand />
       {dialog}

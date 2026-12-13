@@ -176,7 +176,7 @@ export function MerchantDashboardPage() {
             </div>
             <div className="mt-3 space-y-2">
               {[
-                { label: 'Bukti bayar menunggu verifikasi', value: pendingVerification.length, to: '/merchant/pesanan?status=verifikasi', tone: 'text-amber-600' },
+                { label: 'Bukti bayar menunggu verifikasi', value: pendingVerification.length, to: '/merchant/pesanan?status=verifikasi', tone: 'text-amber-700' },
                 { label: 'Pesanan belum dibayar', value: waitingPayment.length, to: '/merchant/pesanan?status=menunggu', tone: 'text-muted-foreground' },
                 { label: 'Pesanan sedang diproses', value: processing.length, to: '/merchant/pesanan?status=diproses', tone: 'text-primary' },
               ].map((row) => (
@@ -194,13 +194,13 @@ export function MerchantDashboardPage() {
               <Link to="/merchant/stok" className="text-[11px] font-semibold text-primary hover:underline">Kelola</Link>
             </div>
             {lowStock.length === 0 ? (
-              <p className="mt-2 text-xs text-muted-foreground">Semua stok aman. 🎉</p>
+              <p className="mt-2 text-xs text-muted-foreground">Semua stok di atas batas minimum.</p>
             ) : (
               <ul className="mt-2 space-y-1.5">
                 {lowStock.slice(0, 4).map(({ product, available }) => (
                   <li key={product.id} className="flex items-center justify-between gap-2 text-xs">
                     <span className="truncate text-muted-foreground">{product.name}</span>
-                    <span className={available === 0 ? 'font-bold text-danger' : 'font-bold text-amber-600'}>{available} unit</span>
+                    <span className={available === 0 ? 'font-bold text-danger' : 'font-bold text-amber-700'}>{available} unit</span>
                   </li>
                 ))}
               </ul>
@@ -275,7 +275,7 @@ export function MerchantDashboardPage() {
               <Link to="/merchant/promo" className="text-[11px] font-semibold text-primary hover:underline">Kelola</Link>
             </div>
             <div className="mt-2 flex items-center gap-2">
-              <span className="flex size-9 items-center justify-center rounded-lg bg-amber-50 text-amber-600"><TicketPercent className="size-4" /></span>
+              <span className="flex size-9 items-center justify-center rounded-lg bg-amber-50 text-amber-700"><TicketPercent className="size-4" /></span>
               <div>
                 <p className="text-lg font-bold text-navy">{activePromos.length}</p>
                 <p className="text-[10px] text-muted-foreground">kode promo aktif</p>

@@ -169,7 +169,7 @@ export function AdminDashboardPage() {
             <ul className="divide-y divide-border">
               {pendingVerifications.map((merchant) => (
                 <li key={merchant.id} className="flex items-center gap-3 px-4 py-3">
-                  <span className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-amber-50 text-amber-600"><Store className="size-4" /></span>
+                  <span className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-amber-50 text-amber-700"><Store className="size-4" /></span>
                   <div className="min-w-0 flex-1">
                     <p className="truncate text-sm font-semibold text-navy">{merchant.storeName}</p>
                     <p className="truncate text-[11px] text-muted-foreground">{merchant.ownerName} · {merchant.city}</p>

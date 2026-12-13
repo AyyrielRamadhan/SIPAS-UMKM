@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { useAppStore } from '@/store';
+import { STORAGE_KEY } from '@/lib/constants';
 
 /** Memeriksa pesanan kedaluwarsa saat aplikasi dimuat, berkala, dan saat tab kembali aktif. */
 export function useExpiryWatcher(): void {
@@ -27,7 +28,7 @@ export function useExpiryWatcher(): void {
 export function useCrossTabSync(): void {
   useEffect(() => {
     const onStorage = (event: StorageEvent) => {
-      if (event.key === 'sipas-umkm-store-v1') {
+      if (event.key === STORAGE_KEY) {
         void useAppStore.persist.rehydrate();
       }
     };
@@ -47,9 +48,9 @@ export function useDebouncedValue<T>(value: T, delay = 300): T {
 
 export function useDocumentTitle(title: string): void {
   useEffect(() => {
-    document.title = title ? `${title} · SIPAS-UMKM` : 'SIPAS-UMKM — Kelola Usaha Lebih Mudah';
+    document.title = title ? `${title} · SIPAS-UMKM` : 'SIPAS-UMKM · Kelola Usaha Lebih Mudah';
     return () => {
-      document.title = 'SIPAS-UMKM — Kelola Usaha Lebih Mudah';
+      document.title = 'SIPAS-UMKM · Kelola Usaha Lebih Mudah';
     };
   }, [title]);
 }

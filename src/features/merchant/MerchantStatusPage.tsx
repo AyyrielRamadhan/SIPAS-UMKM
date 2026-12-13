@@ -1,26 +1,23 @@
 import { useEffect } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import {
-  ArrowRight,
   BadgeCheck,
   Clock,
   LogOut,
   Mail,
   RotateCcw,
   ShieldAlert,
-  ShieldCheck,
   Store,
   TriangleAlert,
 } from 'lucide-react';
 import { toast } from 'sonner';
 import { Button } from '@/components/ui/button';
-import { Badge } from '@/components/ui/badge';
 import { Alert } from '@/components/ui/alert';
-import { BrandLogo, DemoBadge } from '@/components/shared/brand';
+import { BrandLogo } from '@/components/shared/brand';
 import { MerchantStatusBadge } from '@/components/shared/status-badge';
 import { useAppStore } from '@/store';
 import { merchantForUser } from '@/store/selectors';
-import { DEMO_ACCOUNTS } from '@/lib/constants';
+import { BOOTSTRAP_ADMIN } from '@/lib/constants';
 import { formatDateTime } from '@/lib/utils';
 import { useDocumentTitle } from '@/hooks';
 
@@ -61,7 +58,6 @@ export function MerchantStatusPage() {
         <div className="container-app flex h-16 items-center justify-between">
           <Link to="/"><BrandLogo compact /></Link>
           <div className="flex items-center gap-3">
-            <DemoBadge />
             <Button
               variant="ghost"
               size="sm"
@@ -82,7 +78,7 @@ export function MerchantStatusPage() {
           <div className="rounded-2xl border border-border bg-surface p-6">
             <div className="flex items-start gap-4">
               <span className={`flex size-12 shrink-0 items-center justify-center rounded-2xl ${
-                merchant.status === 'pending' ? 'bg-amber-50 text-amber-600' : merchant.status === 'rejected' ? 'bg-red-50 text-red-600' : 'bg-red-50 text-red-600'
+                merchant.status === 'pending' ? 'bg-amber-50 text-amber-700' : merchant.status === 'rejected' ? 'bg-red-50 text-red-600' : 'bg-red-50 text-red-600'
               }`}>
                 {merchant.status === 'pending' ? <Clock className="size-6" /> : <ShieldAlert className="size-6" />}
               </span>
@@ -137,37 +133,11 @@ export function MerchantStatusPage() {
               <Link to={`/toko/${merchant.slug}`}>
                 <Button variant="outline">Pratinjau Halaman Publik</Button>
               </Link>
-              <a href={`mailto:admin@sipas.demo?subject=Status%20Verifikasi%20${encodeURIComponent(merchant.storeName)}`}>
+              <a href={`mailto:${BOOTSTRAP_ADMIN.email}?subject=Status%20Verifikasi%20${encodeURIComponent(merchant.storeName)}`}>
                 <Button variant="ghost"><Mail /> Hubungi Admin</Button>
               </a>
             </div>
           </div>
-
-          {merchant.status === 'pending' ? (
-            <div className="mt-4 rounded-xl border border-border bg-surface p-4">
-              <div className="flex items-center gap-2">
-                <ShieldCheck className="size-4 text-primary" />
-                <p className="text-sm font-semibold text-navy">Ingin menguji alur verifikasi?</p>
-              </div>
-              <p className="mt-1.5 text-xs leading-relaxed text-muted-foreground">
-                Masuk sebagai admin demo untuk menyetujui pengajuan ini, lalu masuk kembali sebagai pemilik toko.
-              </p>
-              <div className="mt-2 rounded-lg bg-muted/40 p-2.5 font-mono text-[11px] text-navy">
-                {DEMO_ACCOUNTS.admin.email} · {DEMO_ACCOUNTS.admin.password}
-              </div>
-              <Button
-                variant="outline"
-                size="sm"
-                className="mt-3"
-                onClick={() => {
-                  logout();
-                  navigate('/auth/login');
-                }}
-              >
-                Masuk sebagai Admin <ArrowRight />
-              </Button>
-            </div>
-          ) : null}
 
           <div className="mt-4 rounded-xl border border-border bg-surface p-4">
             <p className="text-sm font-semibold text-navy">Riwayat Pengajuan</p>
@@ -178,7 +148,7 @@ export function MerchantStatusPage() {
                 {history.map((item) => (
                   <li key={item.id} className="flex items-start gap-3 text-xs">
                     <span className={`mt-0.5 flex size-7 shrink-0 items-center justify-center rounded-full ${
-                      item.status === 'approved' ? 'bg-emerald-50 text-emerald-600' : item.status === 'rejected' ? 'bg-red-50 text-red-600' : 'bg-amber-50 text-amber-600'
+                      item.status === 'approved' ? 'bg-emerald-50 text-emerald-700' : item.status === 'rejected' ? 'bg-red-50 text-red-600' : 'bg-amber-50 text-amber-700'
                     }`}>
                       {item.status === 'approved' ? <BadgeCheck className="size-3.5" /> : item.status === 'rejected' ? <TriangleAlert className="size-3.5" /> : <Clock className="size-3.5" />}
                     </span>
@@ -194,10 +164,6 @@ export function MerchantStatusPage() {
                 ))}
               </ol>
             )}
-          </div>
-
-          <div className="mt-4 flex justify-center">
-            <Badge tone="muted"><BadgeCheck className="size-3" /> SIPAS-UMKM · Mode demonstrasi</Badge>
           </div>
         </div>
       </main>

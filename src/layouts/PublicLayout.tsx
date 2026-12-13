@@ -1,8 +1,7 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom';
-import { AnimatePresence, motion } from 'framer-motion';
-import { ArrowRight, LayoutGrid, Menu, ScanLine, ShieldCheck, ShoppingBag, X } from 'lucide-react';
-import { BrandLogo, DemoBadge } from '@/components/shared/brand';
+import { ArrowRight, LayoutGrid, Menu, ShieldCheck, ShoppingBag, X } from 'lucide-react';
+import { BrandLogo } from '@/components/shared/brand';
 import { LinkButton } from '@/components/ui/link-button';
 import { useAppStore } from '@/store';
 import { cn } from '@/lib/utils';
@@ -13,6 +12,13 @@ const links = [
   { to: '/cara-kerja', label: 'Cara Kerja' },
 ];
 
+function navClass({ isActive }: { isActive: boolean }) {
+  return cn(
+    'rounded-lg px-3 py-2.5 text-sm font-medium transition-colors',
+    isActive ? 'bg-primary-50 text-primary' : 'text-muted-foreground hover:bg-muted hover:text-navy',
+  );
+}
+
 export function PublicLayout() {
   const [menuOpen, setMenuOpen] = useState(false);
   const cart = useAppStore((state) => state.cart);
@@ -20,58 +26,35 @@ export function PublicLayout() {
   const cartCount = cart.items.reduce((sum, item) => sum + item.qty, 0);
   const location = useLocation();
 
+  useEffect(() => {
+    setMenuOpen(false);
+  }, [location.pathname]);
+
   return (
     <div className="flex min-h-dvh flex-col bg-canvas">
-      <div className="no-print bg-navy text-white">
-        <div className="container-app flex items-center justify-center gap-2 py-1.5 text-center text-[11px] font-medium">
-          <span className="hidden size-1.5 rounded-full bg-accent sm:block" />
-          Mode demonstrasi akademik — pembayaran dan data pelanggan tidak diproses secara nyata.
-          <DemoBadge className="hidden border-white/20 bg-white/10 text-white sm:inline-flex" />
-        </div>
-      </div>
-
-      <header className="no-print sticky top-0 z-40 border-b border-border bg-surface/90 backdrop-blur">
-        <div className="container-app flex h-16 items-center gap-4">
-          <Link to="/" aria-label="Beranda SIPAS-UMKM">
+      <header className="no-print sticky top-0 z-40 border-b border-border bg-surface/95 backdrop-blur-sm">
+        <div className="container-app flex h-16 items-center gap-3">
+          <Link to="/" className="shrink-0" aria-label="Beranda SIPAS-UMKM">
             <BrandLogo compact />
           </Link>
 
-          <nav className="ml-4 hidden items-center gap-1 md:flex">
-            {links.map((link) =>
-              link.to.startsWith('/#') ? (
-                <Link
-                  key={link.to}
-                  to={link.to}
-                  className="rounded-lg px-3 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-navy"
-                >
-                  {link.label}
-                </Link>
-              ) : (
-                <NavLink
-                  key={link.to}
-                  to={link.to}
-                  className={({ isActive }) =>
-                    cn(
-                      'rounded-lg px-3 py-2 text-sm font-medium transition-colors',
-                      isActive ? 'bg-primary-50 text-primary' : 'text-muted-foreground hover:bg-muted hover:text-navy',
-                    )
-                  }
-                >
-                  {link.label}
-                </NavLink>
-              ),
-            )}
+          <nav className="ml-4 hidden items-center gap-1 md:flex" aria-label="Navigasi utama">
+            {links.map((link) => (
+              <NavLink key={link.to} to={link.to} className={navClass}>
+                {link.label}
+              </NavLink>
+            ))}
           </nav>
 
-          <div className="ml-auto flex items-center gap-2">
+          <div className="ml-auto flex items-center gap-1.5 sm:gap-2">
             <Link
               to="/keranjang"
-              className="relative flex size-10 items-center justify-center rounded-lg text-muted-foreground transition-colors hover:bg-muted hover:text-navy"
+              className="relative flex size-11 items-center justify-center rounded-lg text-muted-foreground transition-colors hover:bg-muted hover:text-navy"
               aria-label={`Keranjang belanja, ${cartCount} item`}
             >
               <ShoppingBag className="size-5" />
               {cartCount > 0 ? (
-                <span className="absolute right-1 top-1 flex min-w-4 items-center justify-center rounded-full bg-accent px-1 text-[10px] font-bold leading-4 text-accent-foreground">
+                <span className="absolute right-1.5 top-1.5 flex min-w-4 items-center justify-center rounded-full bg-accent px-1 text-[10px] font-bold leading-4 text-accent-foreground">
                   {cartCount}
                 </span>
               ) : null}
@@ -88,19 +71,19 @@ export function PublicLayout() {
             ) : (
               <Link
                 to="/auth/login"
-                className="hidden rounded-lg px-3 py-2 text-sm font-semibold text-navy hover:bg-muted sm:block"
+                className="hidden rounded-lg px-3 py-2.5 text-sm font-semibold text-navy hover:bg-muted sm:block"
               >
                 Masuk
               </Link>
             )}
 
-            <LinkButton to="/daftar" size="sm" className="hidden sm:inline-flex">
+            <LinkButton to="/daftar" size="sm" className="hidden md:inline-flex">
               Daftar Toko
             </LinkButton>
 
             <button
               type="button"
-              className="flex size-10 items-center justify-center rounded-lg text-navy hover:bg-muted md:hidden"
+              className="flex size-11 items-center justify-center rounded-lg text-navy hover:bg-muted md:hidden"
               onClick={() => setMenuOpen((value) => !value)}
               aria-label={menuOpen ? 'Tutup menu' : 'Buka menu'}
               aria-expanded={menuOpen}
@@ -110,39 +93,29 @@ export function PublicLayout() {
           </div>
         </div>
 
-        <AnimatePresence>
-          {menuOpen ? (
-            <motion.div
-              initial={{ height: 0, opacity: 0 }}
-              animate={{ height: 'auto', opacity: 1 }}
-              exit={{ height: 0, opacity: 0 }}
-              className="overflow-hidden border-t border-border bg-surface md:hidden"
-            >
-              <div className="container-app space-y-1 py-3">
-                {links.map((link) => (
-                  <Link
-                    key={link.to}
-                    to={link.to}
-                    onClick={() => setMenuOpen(false)}
-                    className="block rounded-lg px-3 py-2.5 text-sm font-medium text-navy hover:bg-muted"
-                  >
-                    {link.label}
-                  </Link>
-                ))}
-                <Link
-                  to={`/auth/login`}
-                  onClick={() => setMenuOpen(false)}
-                  className="block rounded-lg px-3 py-2.5 text-sm font-medium text-navy hover:bg-muted"
-                >
-                  Masuk
-                </Link>
-                <LinkButton to="/daftar" className="mt-2 w-full">
-                  Daftar Toko
-                </LinkButton>
+        {menuOpen ? (
+          <div className="border-t border-border bg-surface md:hidden">
+            <nav className="container-app space-y-1 py-3" aria-label="Navigasi seluler">
+              {links.map((link) => (
+                <NavLink key={link.to} to={link.to} className={cn(navClass, 'block')}>
+                  {link.label}
+                </NavLink>
+              ))}
+              <div className="grid gap-2 border-t border-border pt-3">
+                {session ? (
+                  <LinkButton to={session.role === 'admin' ? '/admin' : '/merchant'} variant="outline">
+                    Buka Dashboard
+                  </LinkButton>
+                ) : (
+                  <LinkButton to="/auth/login" variant="outline">
+                    Masuk
+                  </LinkButton>
+                )}
+                <LinkButton to="/daftar">Daftar Toko</LinkButton>
               </div>
-            </motion.div>
-          ) : null}
-        </AnimatePresence>
+            </nav>
+          </div>
+        ) : null}
       </header>
 
       <main className="flex-1" key={location.pathname}>
@@ -150,51 +123,62 @@ export function PublicLayout() {
       </main>
 
       <footer className="no-print mt-16 border-t border-border bg-surface">
-        <div className="container-app grid gap-10 py-12 md:grid-cols-2 lg:grid-cols-4">
-          <div className="lg:col-span-2">
+        <div className="container-app grid gap-10 py-12 md:grid-cols-[1.5fr_1fr_1fr]">
+          <div>
             <BrandLogo />
             <p className="mt-4 max-w-md text-sm leading-relaxed text-muted-foreground">
               Platform pengelolaan pemasaran dan operasional UMKM: profil toko, katalog produk, stok,
-              kode promo, pesanan, verifikasi pembayaran, hingga laporan penjualan dalam satu tempat.
+              kode promo, pesanan, verifikasi pembayaran, dan laporan penjualan.
             </p>
-            <div className="mt-4">
-              <DemoBadge />
+            <div className="mt-5 flex items-end gap-1" aria-hidden="true">
+              <span className="h-3 w-1.5 rounded-sm bg-primary" />
+              <span className="h-5 w-1.5 rounded-sm bg-primary" />
+              <span className="h-7 w-1.5 rounded-sm bg-accent" />
             </div>
-            <p className="mt-3 max-w-md text-[11px] leading-relaxed text-muted-foreground">
-              Aplikasi ini merupakan demonstrasi akademik. Autentikasi dan data berjalan di peramban
-              (localStorage), bukan sistem produksi. Jangan memasukkan data pribadi atau data keuangan nyata.
-            </p>
           </div>
 
           <div>
             <p className="text-xs font-bold uppercase tracking-wider text-navy">Jelajahi</p>
-            <ul className="mt-3 space-y-2 text-sm text-muted-foreground">
-              <li><Link to="/katalog" className="hover:text-primary">Katalog Produk</Link></li>
-              <li><Link to="/riwayat" className="hover:text-primary">Riwayat Pembelian</Link></li>
-              <li><Link to="/lacak" className="hover:text-primary">Lacak Pesanan</Link></li>
-              <li><Link to="/keranjang" className="hover:text-primary">Keranjang Belanja</Link></li>
-              <li><Link to="/keluhan" className="hover:text-primary">Laporkan Kendala</Link></li>
+            <ul className="mt-3 space-y-1">
+              {[
+                { to: '/katalog', label: 'Katalog Produk' },
+                { to: '/riwayat', label: 'Riwayat Pembelian' },
+                { to: '/lacak', label: 'Lacak Pesanan' },
+                { to: '/keranjang', label: 'Keranjang Belanja' },
+                { to: '/keluhan', label: 'Laporkan Kendala' },
+              ].map((item) => (
+                <li key={item.to}>
+                  <Link to={item.to} className="block rounded-md py-2 text-sm text-muted-foreground hover:text-primary">
+                    {item.label}
+                  </Link>
+                </li>
+              ))}
             </ul>
           </div>
 
           <div>
             <p className="text-xs font-bold uppercase tracking-wider text-navy">Untuk Pemilik UMKM</p>
-            <ul className="mt-3 space-y-2 text-sm text-muted-foreground">
-              <li><Link to="/daftar" className="hover:text-primary">Daftarkan Toko</Link></li>
-              <li><Link to="/auth/login" className="hover:text-primary">Masuk ke Dashboard</Link></li>
-              <li><Link to="/katalog" className="hover:text-primary">Lihat Etalase Publik</Link></li>
-              <li><Link to="/lacak" className="hover:text-primary">Cek Status Pesanan</Link></li>
+            <ul className="mt-3 space-y-1">
+              {[
+                { to: '/daftar', label: 'Daftarkan Toko' },
+                { to: '/auth/login', label: 'Masuk ke Dashboard' },
+                { to: '/katalog', label: 'Lihat Etalase Publik' },
+                { to: '/cara-kerja', label: 'Cara Kerja' },
+              ].map((item) => (
+                <li key={item.to}>
+                  <Link to={item.to} className="block rounded-md py-2 text-sm text-muted-foreground hover:text-primary">
+                    {item.label}
+                  </Link>
+                </li>
+              ))}
             </ul>
           </div>
         </div>
 
         <div className="border-t border-border">
-          <div className="container-app flex flex-col items-center justify-between gap-2 py-5 text-[11px] text-muted-foreground sm:flex-row">
-            <p>© {new Date().getFullYear()} SIPAS-UMKM. Proyek akademik Metodologi Pengembangan Perangkat Lunak.</p>
-            <p className="flex items-center gap-1.5">
-              <ScanLine className="size-3.5" />
-              Kelompok 1 · Universitas Teknologi Digital Indonesia
-            </p>
+          <div className="container-app flex flex-col gap-2 py-5 text-xs text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
+            <p>© {new Date().getFullYear()} SIPAS-UMKM. Seluruh hak cipta dilindungi.</p>
+            <p>Data aplikasi tersimpan di peramban ini. Pembayaran diverifikasi manual oleh pemilik toko.</p>
           </div>
         </div>
       </footer>
@@ -206,11 +190,15 @@ export function PublicCtaBand() {
   return (
     <div className="container-app">
       <div className="relative overflow-hidden rounded-2xl bg-navy px-6 py-10 text-white sm:px-10">
-        <div className="absolute -right-16 -top-20 size-64 rounded-full bg-primary/30 blur-2xl" />
+        <div className="pointer-events-none absolute right-6 top-6 hidden items-end gap-1.5 sm:flex" aria-hidden="true">
+          <span className="h-6 w-2 rounded-sm bg-white/15" />
+          <span className="h-10 w-2 rounded-sm bg-white/20" />
+          <span className="h-14 w-2 rounded-sm bg-accent/70" />
+        </div>
         <div className="relative flex flex-col items-start justify-between gap-6 lg:flex-row lg:items-center">
           <div>
             <p className="text-xs font-bold uppercase tracking-[0.2em] text-accent">Siap memulai?</p>
-            <h2 className="mt-2 text-2xl font-bold tracking-tight sm:text-3xl">
+            <h2 className="mt-2 max-w-2xl text-2xl font-bold tracking-tight sm:text-3xl">
               Kelola usaha Anda lebih rapi, mulai hari ini.
             </h2>
             <p className="mt-2 max-w-xl text-sm leading-relaxed text-white/70">
@@ -219,7 +207,7 @@ export function PublicCtaBand() {
           </div>
           <div className="flex flex-wrap gap-3">
             <LinkButton to="/daftar" variant="accent">
-              Daftar Toko Gratis <ArrowRight />
+              Daftar Toko <ArrowRight />
             </LinkButton>
             <LinkButton to="/katalog" variant="outline" className="border-white/20 bg-white/5 text-white hover:bg-white/10">
               Jelajahi Katalog

@@ -366,7 +366,7 @@ export function MerchantReportsPage() {
                       <TableCell className="text-xs text-muted-foreground">{formatDateShort(order.completedAt ?? order.createdAt)}</TableCell>
                       <TableCell className="text-xs">{order.customerName}</TableCell>
                       <TableCell className="text-right text-xs">{formatCurrency(order.subtotal)}</TableCell>
-                      <TableCell className="text-right text-xs text-emerald-600">{order.discount > 0 ? `− ${formatCurrency(order.discount)}` : '—'}</TableCell>
+                      <TableCell className="text-right text-xs text-emerald-700">{order.discount > 0 ? `− ${formatCurrency(order.discount)}` : '-'}</TableCell>
                       <TableCell className="text-right font-semibold">{formatCurrency(order.total)}</TableCell>
                     </TableRow>
                   ))}

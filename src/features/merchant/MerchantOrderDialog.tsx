@@ -117,7 +117,7 @@ export function MerchantOrderDialog({
               {order.paymentStatus === 'MENUNGGU_VERIFIKASI'
                 ? 'Bukti pembayaran telah diunggah dan menunggu keputusan Anda.'
                 : order.paymentStatus === 'DITOLAK'
-                  ? `Bukti pembayaran ditolak: ${order.rejectionReason ?? '—'}`
+                  ? `Bukti pembayaran ditolak: ${order.rejectionReason ?? '-'}`
                   : `Menunggu pembayaran pelanggan. Sisa waktu ${countdownLabel(order.expiresAt)}.`}
             </Alert>
           ) : null}
@@ -145,7 +145,7 @@ export function MerchantOrderDialog({
               <dl className="mt-1.5 space-y-1 text-xs">
                 <div className="flex justify-between"><dt className="text-muted-foreground">Subtotal</dt><dd className="text-navy">{formatCurrency(order.subtotal)}</dd></div>
                 {order.discount > 0 ? (
-                  <div className="flex justify-between"><dt className="text-muted-foreground">Diskon {order.promoCode ? `(${order.promoCode})` : ''}</dt><dd className="text-emerald-600">− {formatCurrency(order.discount)}</dd></div>
+                  <div className="flex justify-between"><dt className="text-muted-foreground">Diskon {order.promoCode ? `(${order.promoCode})` : ''}</dt><dd className="text-emerald-700">− {formatCurrency(order.discount)}</dd></div>
                 ) : null}
                 <div className="flex justify-between border-t border-border pt-1 text-sm"><dt className="font-semibold text-navy">Total</dt><dd className="font-bold text-navy">{formatCurrency(order.total)}</dd></div>
               </dl>
@@ -159,7 +159,7 @@ export function MerchantOrderDialog({
             <ul className="divide-y divide-border">
               {items.map((item) => (
                 <li key={item.id} className="flex items-center gap-3 p-3">
-                  <img src={item.image} alt={item.name} className="size-11 rounded-lg object-cover" />
+                  <img src={item.image} alt={item.name} width={44} height={44} className="size-11 rounded-lg object-cover" />
                   <div className="min-w-0 flex-1">
                     <p className="text-sm font-semibold text-navy">{item.name}</p>
                     <p className="text-[11px] text-muted-foreground">{item.qty} × {formatCurrency(item.price)}</p>
@@ -181,13 +181,13 @@ export function MerchantOrderDialog({
                 </button>
               </div>
               <button type="button" onClick={() => setLightbox(true)} className="mt-2 block w-full overflow-hidden rounded-lg border border-border">
-                <img src={payment.proofImage} alt="Bukti pembayaran" className="max-h-72 w-full object-contain bg-muted/30" />
+                <img src={payment.proofImage} alt="Bukti pembayaran" width={640} height={480} className="max-h-72 w-full bg-muted/30 object-contain" />
               </button>
               <div className="mt-2 flex flex-wrap items-center justify-between gap-2 text-[11px] text-muted-foreground">
                 <span>Diunggah {formatDateTime(payment.uploadedAt)}</span>
                 <PaymentStatusBadge status={payment.status} />
               </div>
-              {payment.verifiedAt ? <p className="mt-1 text-[11px] text-emerald-600">Diverifikasi {formatDateTime(payment.verifiedAt)} oleh {payment.verifiedBy}</p> : null}
+              {payment.verifiedAt ? <p className="mt-1 text-[11px] text-emerald-700">Diverifikasi {formatDateTime(payment.verifiedAt)} oleh {payment.verifiedBy}</p> : null}
             </div>
           ) : (
             <div className="rounded-xl border border-dashed border-border p-4 text-center text-xs text-muted-foreground">
@@ -266,7 +266,7 @@ export function MerchantOrderDialog({
             </span>
           ) : null}
           {order.paymentStatus === 'MENUNGGU_VERIFIKASI' && !canVerify ? (
-            <span className="inline-flex items-center gap-1 text-[11px] text-amber-600">
+            <span className="inline-flex items-center gap-1 text-[11px] text-amber-700">
               <ShieldAlert className="size-3" /> Menunggu verifikasi
             </span>
           ) : null}

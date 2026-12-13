@@ -1,8 +1,8 @@
 # SIPAS-UMKM
 
-**Sistem Informasi Pemasaran dan Operasional UMKM** — aplikasi web demonstrasi akademik untuk membantu pemilik usaha kecil mengelola katalog, stok, promo, pesanan, verifikasi pembayaran, dan laporan penjualan dalam satu tempat.
+**Sistem Informasi Pemasaran dan Operasional UMKM**, aplikasi web untuk membantu pemilik usaha kecil mengelola katalog, stok, promo, pesanan, verifikasi pembayaran, dan laporan penjualan dalam satu tempat.
 
-Aplikasi dibangun sebagai studi kasus mata kuliah Metodologi Pengembangan Perangkat Lunak (Kelompok 1, Universitas Teknologi Digital Indonesia). Seluruh data berjalan **sepenuhnya di peramban** (localStorage) dan tidak terhubung ke pembayaran atau basis data nyata.
+Aplikasi berjalan **sepenuhnya di peramban** (localStorage) dan tidak terhubung ke payment gateway atau basis data server.
 
 - **Target URL GitHub Pages:** <https://ayyrielramadhan.github.io/SIPAS-UMKM/>
 - **Basis Vite:** `/SIPAS-UMKM/` dengan `HashRouter`, sehingga seluruh halaman dapat dibuka langsung tanpa konfigurasi server tambahan.
@@ -11,9 +11,10 @@ Aplikasi dibangun sebagai studi kasus mata kuliah Metodologi Pengembangan Perang
 
 ## Daftar Isi
 
-- [Akun Demo](#akun-demo)
+- [Akun Admin Awal](#akun-admin-awal)
+- [Kondisi Data Awal](#kondisi-data-awal)
 - [Fitur](#fitur)
-- [Alur Demonstrasi](#alur-demonstrasi)
+- [Alur Penggunaan](#alur-penggunaan)
 - [Teknologi](#teknologi)
 - [Menjalankan Secara Lokal](#menjalankan-secara-lokal)
 - [Pengujian](#pengujian)
@@ -21,14 +22,25 @@ Aplikasi dibangun sebagai studi kasus mata kuliah Metodologi Pengembangan Perang
 - [Struktur Proyek](#struktur-proyek)
 - [Catatan dan Batasan](#catatan-dan-batasan)
 
-## Akun Demo
+## Akun Admin Awal
+
+Satu akun admin platform dibuat otomatis saat aplikasi pertama kali dijalankan. Akun ini diperlukan untuk memverifikasi toko yang mendaftar.
 
 | Peran | Email | Kata sandi |
 | --- | --- | --- |
-| Pemilik UMKM (Dapur Berkah) | `merchant@sipas.demo` | `merchant123` |
-| Admin Platform | `admin@sipas.demo` | `admin123` |
+| Admin Platform | `admin@sipas.id` | `ayyrielganteng` |
 
-Data awal juga memuat contoh toko berstatus **menunggu verifikasi** dan **dibekukan** agar alur admin dapat dicoba. Gunakan tombol **Reset data demo** di sidebar dashboard untuk mengembalikan seluruh data ke kondisi awal kapan saja.
+Pemilik toko membuat akun sendiri melalui halaman **Daftar Toko**. Pembeli tidak perlu akun untuk berbelanja.
+
+## Kondisi Data Awal
+
+Instalasi baru dimulai tanpa data contoh:
+
+- 1 akun admin platform.
+- 6 kategori produk default (Kuliner, Fashion, Kerajinan, Jasa, Kecantikan, Pertanian).
+- Tidak ada toko, produk, promo, pesanan, pembayaran, keluhan, atau notifikasi.
+
+Karena data disimpan di localStorage dengan versi skema, membuka versi baru aplikasi akan mengosongkan data lama secara otomatis.
 
 ## Fitur
 
@@ -40,7 +52,7 @@ Data awal juga memuat contoh toko berstatus **menunggu verifikasi** dan **dibeku
 - Keranjang belanja per toko, validasi stok, serta penerapan kode promo.
 - Checkout tanpa registrasi: nama, WhatsApp, dan alamat penerima.
 - Invoice digital dengan nomor unik dan penahanan stok selama **24 jam**.
-- Unggah bukti pembayaran (simulasi transfer/QRIS) dan pelacakan status pesanan.
+- Unggah bukti pembayaran (transfer bank atau QRIS) dan pelacakan status pesanan.
 - Struk digital setelah pembayaran diverifikasi, dapat dicetak/disimpan sebagai PDF.
 - Halaman lacak pesanan berdasarkan nomor invoice dan formulir keluhan dengan bukti pendukung.
 
@@ -53,7 +65,7 @@ Data awal juga memuat contoh toko berstatus **menunggu verifikasi** dan **dibeku
 - Penyesuaian stok (tambah, kurangi, koreksi) dengan catatan alasan.
 - CRUD kode promo (persentase/nominal, kuota, minimum transaksi, masa berlaku).
 - Laporan penjualan: ringkasan periode, grafik harian/bulanan, produk terlaris, ekspor **CSV** dan **XLSX**.
-- Profil toko: data usaha, rekening pembayaran, QRIS simulasi, dan pengajuan verifikasi ulang.
+- Profil toko: data usaha, rekening pembayaran, kode QRIS, dan pengajuan verifikasi ulang.
 - Halaman status akun untuk toko yang belum/tidak lolos verifikasi atau sedang dibekukan.
 
 ### Admin Platform
@@ -69,17 +81,20 @@ Data awal juga memuat contoh toko berstatus **menunggu verifikasi** dan **dibeku
 
 - Desain responsif untuk ponsel, tablet, dan desktop.
 - Notifikasi dalam aplikasi dan penanda pesanan yang memerlukan tindakan.
-- Mode demo yang ditandai jelas, data persisten di localStorage, dan reset data.
+- Data persisten di localStorage dengan sinkronisasi antar-tab.
 - PWA: manifest, ikon, dan service worker untuk pemuatan ulang secara offline setelah kunjungan pertama.
-- Sinkronisasi antar-tab dan pemeriksaan otomatis pesanan kedaluwarsa.
+- Pemeriksaan otomatis pesanan kedaluwarsa.
 
-## Alur Demonstrasi
+## Alur Penggunaan
 
-1. **Beli sebagai pembeli:** buka katalog → pilih produk → tambah ke keranjang → checkout → salin nomor invoice.
-2. **Unggah bukti:** pada halaman invoice, unggah gambar bukti pembayaran simulasi (maks. 2 MB).
-3. **Verifikasi sebagai pemilik toko:** masuk dengan akun merchant → menu **Pesanan** → buka detail pesanan → **Verifikasi Pembayaran** → **Mulai Siapkan** → **Tandai Selesai**.
-4. **Lihat hasil:** buka struk digital, halaman lacak, dan laporan penjualan merchant (CSV/XLSX).
-5. **Kelola sebagai admin:** masuk dengan akun admin → tinjau verifikasi toko, tangani keluhan, bekukan/aktifkan toko, dan periksa riwayat aktivitas.
+1. **Daftar toko:** isi data usaha, legalitas, dan rekening melalui halaman **Daftar Toko**.
+2. **Verifikasi toko:** masuk sebagai admin → menu **Verifikasi** → setujui pengajuan.
+3. **Tambah produk:** masuk sebagai pemilik toko → menu **Produk** → tambahkan produk pertama.
+4. **Belanja:** buka katalog → pilih produk → tambah ke keranjang → checkout → salin nomor invoice.
+5. **Unggah bukti:** pada halaman invoice, unggah gambar bukti pembayaran (maks. 2 MB).
+6. **Verifikasi pembayaran:** masuk sebagai pemilik toko → menu **Pesanan** → buka detail pesanan → **Verifikasi Pembayaran** → **Mulai Siapkan** → **Tandai Selesai**.
+7. **Lihat hasil:** buka struk digital, halaman lacak, dan laporan penjualan (CSV/XLSX).
+8. **Kelola platform:** masuk sebagai admin → tinjau verifikasi toko, tangani keluhan, bekukan/aktifkan toko, dan periksa riwayat aktivitas.
 
 ## Teknologi
 
@@ -90,7 +105,7 @@ Data awal juga memuat contoh toko berstatus **menunggu verifikasi** dan **dibeku
 - **React Hook Form** + **Zod** untuk formulir dan validasi
 - **Recharts** untuk grafik laporan, **Framer Motion** untuk animasi
 - **Lucide React** untuk ikon, **Sonner** untuk notifikasi
-- **bcryptjs** untuk hash kata sandi demo, **date-fns** untuk tanggal
+- **bcryptjs** untuk hash kata sandi, **date-fns** untuk tanggal
 - **SheetJS (xlsx)** untuk ekspor Excel, **Vitest** untuk unit test
 - **vite-plugin-pwa** untuk manifest dan service worker
 
@@ -118,11 +133,12 @@ npm run icons     # membuat ulang ikon PWA dari logo (butuh sharp)
 
 Unit test mencakup logika inti yang tidak bergantung pada tampilan:
 
-- `src/lib/promo.test.ts` — validasi kode promo, diskon, kuota, dan status promo.
-- `src/lib/stock.test.ts` — perhitungan stok tersedia dan penahanan stok pesanan.
-- `src/lib/invoice.test.ts` — pembuatan dan normalisasi nomor invoice.
-- `src/lib/report.test.ts` — ringkasan pendapatan, filter periode, dan seri grafik.
-- `src/lib/validation.test.ts` — skema validasi formulir utama.
+- `src/lib/promo.test.ts`: validasi kode promo, diskon, kuota, dan status promo.
+- `src/lib/stock.test.ts`: perhitungan stok tersedia dan penahanan stok pesanan.
+- `src/lib/invoice.test.ts`: pembuatan dan normalisasi nomor invoice.
+- `src/lib/report.test.ts`: ringkasan pendapatan, filter periode, dan seri grafik.
+- `src/lib/validation.test.ts`: skema validasi formulir utama.
+- `src/data/initial-data.test.ts`: kondisi data awal dan akun admin bootstrap.
 
 ```bash
 npm test
@@ -147,7 +163,7 @@ Langkah aktivasi sekali saja:
 src/
   app/          # routing helpers, guard peran, scroll restoration
   components/   # UI kit dan komponen bersama (kartu produk, badge, dialog, dsb.)
-  data/         # data demo deterministik (seed)
+  data/         # data awal: akun admin dan kategori default
   features/     # halaman per domain: public, auth, cart, merchant, admin
   hooks/        # hook kedaluwarsa pesanan, sinkronisasi tab, judul dokumen
   layouts/      # PublicLayout, AuthLayout, DashboardShell, Merchant/Admin layout
@@ -160,9 +176,9 @@ public/         # favicon, ikon PWA
 
 ## Catatan dan Batasan
 
-- **Data lokal:** semua data disimpan di `localStorage` peramban. Menghapus data situs atau menekan **Reset data demo** akan mengembalikan kondisi awal.
-- **Pembayaran simulasi:** tidak ada transaksi uang nyata. Unggahan bukti dan QRIS hanya ilustrasi.
-- **Reservasi stok 24 jam:** stok pesanan berstatus *Menunggu Pembayaran* ditahan hingga pembayaran diverifikasi atau invoice kedaluwarsa. Laporan akademik menyebut durasi 5 menit pada salah satu bagian; implementasi demo secara konsisten memakai 24 jam agar sesuai dengan kebutuhan fungsional utama.
+- **Data lokal:** semua data disimpan di `localStorage` peramban. Menghapus data situs akan mengembalikan aplikasi ke kondisi awal.
+- **Pembayaran manual:** aplikasi tidak terhubung ke payment gateway. Pembeli mentransfer ke rekening toko dan pemilik toko memverifikasi bukti pembayaran.
+- **Reservasi stok 24 jam:** stok pesanan berstatus *Menunggu Pembayaran* ditahan hingga pembayaran diverifikasi atau invoice kedaluwarsa.
 - **Laporan pendapatan:** hanya menghitung pesanan berstatus **Pesanan Selesai**, dengan dasar tanggal `completedAt`.
-- **Kata sandi:** autentikasi demo memakai bcryptjs di sisi klien. Ini bukan praktik produksi dan hanya untuk kebutuhan demonstrasi.
-- **Gambar produk:** sebagian memakai URL Unsplash dengan fallback lokal; koneksi internet diperlukan untuk menampilkan foto asli.
+- **Kata sandi:** autentikasi memakai bcryptjs di sisi klien. Untuk penggunaan produksi, autentikasi dan penyimpanan data perlu dipindahkan ke server.
+- **Gambar produk:** foto diunggah sebagai data URL dan disimpan di localStorage, sehingga ukuran unggahan dibatasi.

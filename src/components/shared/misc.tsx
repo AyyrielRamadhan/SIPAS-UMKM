@@ -1,6 +1,5 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { motion } from 'framer-motion';
 import { Check, ChevronLeft, ChevronRight, Copy, Minus, Plus, Search, ShieldCheck, ShoppingBag, X } from 'lucide-react';
 import { toast } from 'sonner';
 import { Button } from '@/components/ui/button';
@@ -206,90 +205,71 @@ export function ProductCard({
   const outOfStock = available <= 0;
 
   return (
-    <motion.div
-      whileHover={{ y: -6, boxShadow: '0 24px 48px -24px rgb(20 33 61 / 0.3)' }}
+    <div
       className={cn(
-        'group flex flex-col overflow-hidden rounded-xl border border-border bg-surface transition-all duration-300',
+        'group flex flex-col overflow-hidden rounded-xl border border-border bg-surface transition-colors hover:border-primary/35',
         className,
       )}
     >
       <Link to={href ?? `/produk/${product.id}`} className="relative block aspect-[4/3] overflow-hidden bg-muted">
-        <motion.div
-          className="absolute inset-0 bg-gradient-to-t from-navy/20 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"
-        />
         <SafeImage
           src={product.image}
           alt={product.name}
           className="size-full transition-transform duration-500 group-hover:scale-105"
         />
         <div className="absolute left-2.5 top-2.5 flex gap-1.5">
-          {category ? (
-            <motion.span
-              whileHover={{ scale: 1.05 }}
-              className="border-white/40 bg-white/90 text-navy backdrop-blur"
-            >
-              <Badge>{category.name}</Badge>
-            </motion.span>
-          ) : null}
+          {category ? <Badge>{category.name}</Badge> : null}
           {outOfStock ? <Badge tone="danger">Stok habis</Badge> : null}
         </div>
         {!product.isActive ? (
-          <div className="absolute inset-0 flex items-center justify-center bg-navy/45 backdrop-blur-sm">
+          <div className="absolute inset-0 flex items-center justify-center bg-navy/45">
             <Badge tone="navy">Nonaktif</Badge>
           </div>
         ) : null}
-        {/* Quick view indicator */}
-        <motion.div
-          className="absolute right-3 bottom-3 opacity-0 group-hover:opacity-100 transition-opacity duration-300"
-          animate={{ y: [0, -4, 0] }}
-          transition={{ duration: 1.5, repeat: Infinity, delay: 0.5 }}
-        >
-          <Button size="icon" variant="outline" className="size-9 bg-white/90 backdrop-blur shadow-lg">
-            <ShoppingBag className="size-4 text-primary" />
-          </Button>
-        </motion.div>
       </Link>
 
       <div className="flex flex-1 flex-col p-4">
-        <Link to={href ?? `/produk/${product.id}`} className="line-clamp-2 text-sm font-semibold leading-snug text-navy hover:text-primary group-hover:text-primary transition-colors">
+        <Link
+          to={href ?? `/produk/${product.id}`}
+          className="line-clamp-2 text-sm font-semibold leading-snug text-navy transition-colors hover:text-primary"
+        >
           {product.name}
         </Link>
         {merchant ? (
           <Link
             to={`/toko/${merchant.slug}`}
-            className="mt-1.5 inline-flex items-center gap-1.5 truncate text-[11px] text-muted-foreground hover:text-primary transition-colors"
+            className="mt-1.5 inline-flex items-center gap-1.5 truncate text-[11px] text-muted-foreground transition-colors hover:text-primary"
           >
             <ShieldCheck className="size-3.5 text-primary" />
             {merchant.storeName}
           </Link>
         ) : null}
-        <div className="mt-auto pt-4 border-t border-border/50">
+        <div className="mt-auto border-t border-border/50 pt-4">
           <p className="text-lg font-extrabold text-navy">{formatCurrency(product.price)}</p>
           <div className="mt-3 flex items-center justify-between gap-2">
             <span className={cn('text-[11px]', outOfStock ? 'font-semibold text-danger' : 'text-muted-foreground')}>
               {outOfStock ? 'Stok habis' : `Tersedia ${available}`}
             </span>
             {onAdd ? (
-              <motion.button
-                whileHover={{ scale: 1.05 }}
-                whileTap={{ scale: 0.95 }}
+              <button
+                type="button"
                 onClick={onAdd}
                 disabled={outOfStock || !product.isActive}
                 className={cn(
-                  'inline-flex items-center gap-1.5 h-9 px-3 text-sm font-semibold rounded-lg transition-all',
+                  'inline-flex h-9 items-center gap-1.5 rounded-lg px-3 text-sm font-semibold transition-colors max-sm:min-h-11',
                   outOfStock || !product.isActive
-                    ? 'bg-muted text-muted-foreground cursor-not-allowed'
-                    : 'bg-primary text-white hover:shadow-[0_8px_24px_-8px_rgb(49_87_213/0.5)]'
+                    ? 'cursor-not-allowed bg-muted text-muted-foreground'
+                    : 'bg-primary text-white hover:bg-primary-600',
                 )}
                 aria-label={`Tambah ${product.name} ke keranjang`}
               >
                 <ShoppingBag className="size-3.5" />
                 {outOfStock ? 'Habis' : 'Tambah'}
-              </motion.button>
+              </button>
             ) : null}
           </div>
         </div>
       </div>
-    </motion.div>
+    </div>
   );
 }

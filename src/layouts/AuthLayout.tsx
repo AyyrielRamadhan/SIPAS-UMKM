@@ -1,6 +1,6 @@
 import { Link, Outlet } from 'react-router-dom';
 import { ArrowLeft, BadgeCheck, ChartNoAxesColumnIncreasing, ShieldCheck, Store } from 'lucide-react';
-import { BrandLogo, DemoBadge } from '@/components/shared/brand';
+import { BrandLogo } from '@/components/shared/brand';
 
 const benefits = [
   { icon: Store, text: 'Profil toko dan katalog produk dalam satu halaman.' },
@@ -13,8 +13,11 @@ export function AuthLayout() {
   return (
     <div className="flex min-h-dvh bg-canvas">
       <aside className="relative hidden w-[44%] flex-col justify-between overflow-hidden bg-navy p-10 text-white lg:flex xl:w-[42%]">
-        <div className="absolute -right-24 top-10 size-72 rounded-full bg-primary/25 blur-3xl" />
-        <div className="absolute -bottom-24 -left-16 size-72 rounded-full bg-accent/10 blur-3xl" />
+        <div className="pointer-events-none absolute right-8 top-8 flex items-end gap-1.5" aria-hidden="true">
+          <span className="h-6 w-2 rounded-sm bg-white/15" />
+          <span className="h-10 w-2 rounded-sm bg-white/20" />
+          <span className="h-14 w-2 rounded-sm bg-accent/70" />
+        </div>
 
         <div className="relative">
           <Link to="/" aria-label="Kembali ke beranda">
@@ -46,8 +49,7 @@ export function AuthLayout() {
         </div>
 
         <div className="relative flex items-center justify-between text-[11px] text-white/45">
-          <span>© {new Date().getFullYear()} SIPAS-UMKM · Proyek Akademik</span>
-          <DemoBadge className="border-white/20 bg-white/10 text-white" />
+          <span>© {new Date().getFullYear()} SIPAS-UMKM</span>
         </div>
       </aside>
 
@@ -61,14 +63,14 @@ export function AuthLayout() {
           </Link>
         </header>
 
-        <div className="flex flex-1 items-center justify-center px-5 py-8 sm:px-8">
+        <main className="flex flex-1 items-center justify-center px-5 py-8 sm:px-8">
           <div className="w-full max-w-md">
             <Outlet />
           </div>
-        </div>
+        </main>
 
-        <footer className="px-5 py-5 text-center text-[11px] leading-relaxed text-muted-foreground sm:px-8">
-          Mode demonstrasi akademik. Jangan gunakan kata sandi atau data pribadi yang sebenarnya.
+        <footer className="px-5 py-5 text-center text-xs leading-relaxed text-muted-foreground sm:px-8">
+          Data akun dan aktivitas tersimpan di peramban ini.
         </footer>
       </div>
     </div>

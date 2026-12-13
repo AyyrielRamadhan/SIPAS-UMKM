@@ -1,6 +1,5 @@
 import { BadgeCheck, Boxes, CheckCircle2, CreditCard, FileSpreadsheet, Store } from 'lucide-react';
 import { LinkButton } from '@/components/ui/link-button';
-import { Badge } from '@/components/ui/badge';
 import { SectionHeading } from '@/components/shared/page';
 import { useDocumentTitle } from '@/hooks';
 
@@ -30,7 +29,7 @@ const steps = [
 const faqs = [
   {
     q: 'Apakah aplikasi ini memproses uang sungguhan?',
-    a: 'Tidak. SIPAS-UMKM adalah demonstrasi akademik. Seluruh data, termasuk bukti pembayaran, hanya disimpan di localStorage peramban dan tidak dikirim ke server mana pun.',
+    a: 'Aplikasi tidak terhubung ke payment gateway. Pembeli mentransfer langsung ke rekening toko, lalu pemilik toko memverifikasi bukti pembayaran. Data pesanan tersimpan di peramban dan tidak dikirim ke server.',
   },
   {
     q: 'Berapa lama stok pesanan ditahan?',
@@ -41,12 +40,12 @@ const faqs = [
     a: 'Akun toko baru berstatus Menunggu Verifikasi. Anda tetap dapat masuk untuk memantau status, tetapi produk baru dapat dijual setelah admin menyetujui pengajuan.',
   },
   {
-    q: 'Bagaimana cara menguji peran Admin?',
-    a: 'Gunakan akun demo admin@sipas.demo dengan kata sandi admin123. Akun ini dapat memverifikasi toko, mengelola kategori, menangani keluhan, dan membekukan toko.',
+    q: 'Bagaimana cara masuk sebagai Admin?',
+    a: 'Akun admin dibuat saat data awal dibentuk. Kredensial admin tercatat pada dokumentasi proyek di berkas README.',
   },
   {
     q: 'Apakah data bisa hilang?',
-    a: 'Data tersimpan di peramban. Membersihkan data situs atau menggunakan mode penyamaran akan mengembalikan data ke kondisi awal (seed demo).',
+    a: 'Data tersimpan di peramban. Menghapus data situs atau membuka aplikasi di peramban lain akan memulai dari kondisi awal.',
   },
 ];
 
@@ -55,8 +54,7 @@ export function HowItWorksPage() {
   return (
     <div className="container-app py-12">
       <div className="mx-auto max-w-3xl text-center">
-        <Badge tone="default" size="lg">Panduan singkat</Badge>
-        <h1 className="mt-3 text-3xl font-extrabold tracking-tight text-navy sm:text-4xl">
+        <h1 className="text-3xl font-extrabold tracking-tight text-navy sm:text-4xl">
           Cara kerja SIPAS-UMKM
         </h1>
         <p className="mt-3 text-sm leading-relaxed text-muted-foreground sm:text-base">

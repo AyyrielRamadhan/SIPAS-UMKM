@@ -1,10 +1,10 @@
-# DEV_NOTES — SIPAS-UMKM
+# DEV_NOTES - SIPAS-UMKM
 
 Catatan teknis untuk pengembang dan penilai proyek. Dokumen ini menjelaskan keputusan implementasi yang tidak selalu terlihat dari antarmuka.
 
 ## 1. Ringkasan Arsitektur
 
-Aplikasi adalah SPA React 19 + TypeScript yang dibangun dengan Vite. Tidak ada backend: seluruh data demo disimpan di `localStorage` melalui middleware `persist` milik Zustand. Pendekatan ini dipilih karena proyek berfokus pada pemodelan proses bisnis dan antarmuka, bukan infrastruktur server.
+Aplikasi adalah SPA React 19 + TypeScript yang dibangun dengan Vite. Tidak ada backend: seluruh data disimpan di `localStorage` melalui middleware `persist` milik Zustand. Pendekatan ini dipilih karena proyek berfokus pada pemodelan proses bisnis dan antarmuka, bukan infrastruktur server.
 
 ```text
 UI (features/*, components/*)
@@ -26,7 +26,7 @@ Prinsip utama:
 
 | Peran | Guard | Area |
 | --- | --- | --- |
-| Publik | — | `/`, `/katalog`, `/produk/:id`, `/toko/:slug`, `/keranjang`, `/checkout`, `/pesanan/:invoice`, `/struk/:invoice`, `/lacak`, `/keluhan`, `/cara-kerja` |
+| Publik | - | `/`, `/katalog`, `/produk/:id`, `/toko/:slug`, `/keranjang`, `/checkout`, `/pesanan/:invoice`, `/struk/:invoice`, `/lacak`, `/keluhan`, `/cara-kerja` |
 | Pemilik UMKM | `RequireMerchantRole` | `/merchant/*`, `/merchant/status` |
 | UMKM terverifikasi | `RequireVerifiedMerchant` | Dashboard operasional `/merchant` |
 | Admin | `RequireAdmin` | `/admin/*` |
@@ -69,7 +69,7 @@ Memisahkan status pembayaran memungkinkan pesanan tetap `MENUNGGU_PEMBAYARAN` sa
 - Saat pesanan dibatalkan atau kedaluwarsa, reservasi otomatis lepas karena status tidak lagi menahan stok. Tidak ada penulisan stok yang dapat “bocor” atau dihitung dua kali.
 - `useExpiryWatcher` memeriksa pesanan kedaluwarsa saat aplikasi dimuat, setiap menit, dan saat tab kembali aktif. `expireOrders()` mengubah status menjadi `KEDALUWARSA`, melepas kuota promo, menambah event pesanan, dan membuat notifikasi.
 
-> Catatan: laporan studi kasus menyebut “5 menit” pada satu bagian, tetapi kebutuhan utama dan implementasi menggunakan 24 jam. Perbedaan ini didokumentasikan di README.
+> Catatan: studi kasus menyebut “5 menit” pada satu bagian, tetapi kebutuhan utama dan implementasi menggunakan 24 jam.
 
 ## 5. Promo
 
@@ -84,7 +84,7 @@ Kuota dihitung dari `promoUsages` yang hanya dibuat ketika pesanan berhasil dibu
 
 - Format invoice: `INV-YYMMDD-NNNN` (contoh `INV-261213-0001`), unik per hari.
 - `generateInvoice(existingInvoices, date)` mencari nomor kosong berikutnya pada tanggal tersebut.
-- Bukti pembayaran disimpan sebagai data URL (maks. 2 MB, dikompres di sisi klien). Data seed memakai bukti SVG simulasi.
+- Bukti pembayaran disimpan sebagai data URL (maks. 2 MB, dikompres di sisi klien).
 - `approvePayment` memotong stok, mengisi `paidAt`, membuat event, dan mengaktifkan struk.
 - `rejectPayment` menyimpan alasan; pembeli dapat mengunggah ulang selama pesanan belum kedaluwarsa.
 
@@ -95,17 +95,17 @@ Kuota dihitung dari `promoUsages` yang hanya dibuat ketika pesanan berhasil dibu
 - Grafik: seri harian untuk periode terpilih dan seri 6 bulan terakhir.
 - Ekspor CSV memakai pemisah `;` + BOM agar kompatibel dengan Excel Indonesia. Ekspor XLSX memuat SheetJS secara dinamis (`import('xlsx')`) agar bundle awal tetap ringan.
 
-## 8. Data Demo (Seed)
+## 8. Data Awal
 
-`src/data/seed.ts` menghasilkan data deterministik (PRNG mulberry32) relatif terhadap waktu sekarang:
+`src/data/initial-data.ts` membentuk kondisi awal aplikasi:
 
-- 5 toko: 3 terverifikasi, 1 menunggu verifikasi, 1 dibekukan.
-- 6 kategori bawaan, belasan produk, kode promo, dan puluhan pesanan dengan berbagai status.
-- Pembayaran, keluhan, notifikasi, dan audit log awal.
+- 1 akun admin platform (`BOOTSTRAP_ADMIN` pada `src/lib/constants.ts`).
+- 6 kategori bawaan dari `DEFAULT_CATEGORIES`.
+- Tidak ada toko, produk, promo, pesanan, pembayaran, keluhan, notifikasi, atau audit log.
 
-ID penting: `mch_berkah` (Dapur Berkah), `mch_pending`, `mch_frozen`, `usr_admin`. Hash bcrypt untuk akun demo di-hardcode (cost 8) agar pemuatan pertama cepat; pendaftaran baru tetap di-hash saat runtime.
+`STORE_VERSION` di `src/lib/constants.ts` menjadi penanda skema. Middleware `migrate` mengembalikan state awal jika versi tersimpan berbeda, sehingga perubahan skema tidak mempertahankan data lama yang tidak kompatibel.
 
-`resetDemo()` membangun ulang state dari seed namun mempertahankan sesi jika pengguna masih ada. Tombol reset tersedia di sidebar seluruh dashboard dengan dialog konfirmasi.
+Kata sandi admin disimpan sebagai hash bcrypt yang sudah dihitung. Pendaftaran toko baru di-hash saat runtime.
 
 ## 9. UI dan Desain
 
@@ -118,7 +118,7 @@ ID penting: `mch_berkah` (Dapur Berkah), `mch_pending`, `mch_frozen`, `usr_admin
 
 ## 10. Pengujian dan Verifikasi
 
-Unit test (Vitest, 55 kasus):
+Unit test (Vitest, 59 kasus):
 
 ```bash
 npm test
@@ -143,8 +143,7 @@ Verifikasi manual yang dilakukan pada build produksi dengan basis `/SIPAS-UMKM/`
 - Tidak ada backend, sehingga autentikasi dan data tidak aman untuk produksi.
 - Unggahan gambar disimpan di localStorage; kapasitas peramban terbatas (bukti dibatasi 2 MB dan dikompres).
 - Service worker meng-cache aset statis; setelah deploy baru, pengguna mungkin perlu memuat ulang sekali untuk mendapatkan versi terbaru.
-- Foto produk seed memakai Unsplash; tanpa internet, fallback lokal ditampilkan.
-- Beberapa akun toko contoh pada data seed tidak memiliki kredensial login yang didokumentasikan; hanya akun merchant dan admin utama yang dijamin untuk demonstrasi.
+- Foto produk diunggah pengguna dan disimpan sebagai data URL, sehingga ukuran unggahan dibatasi.
 - Bundle awal cukup besar karena framer-motion, recharts, dan xlsx sudah dipisah ke chunk sendiri; untuk produksi nyata, route-level code splitting dapat ditambahkan.
 
 ## 12. Perintah Berguna

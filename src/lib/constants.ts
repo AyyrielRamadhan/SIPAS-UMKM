@@ -1,25 +1,25 @@
 import type {
   AuditLog,
   Category,
-  Complaint,
   ComplaintPriority,
   ComplaintStatus,
   MerchantStatus,
   OrderStatus,
   PaymentStatus,
-  PromoCode,
   PromoType,
 } from '@/types';
 
 export const STORAGE_KEY = 'sipas-umkm-store-v1';
-export const STORE_VERSION = 1;
-export const DEMO_MODE = true;
+export const STORE_VERSION = 2;
 export const RESERVATION_HOURS = 24;
 export const MAX_UPLOAD_MB = 2;
 
-export const DEMO_ACCOUNTS = {
-  merchant: { email: 'merchant@sipas.demo', password: 'merchant123', label: 'Pemilik UMKM' },
-  admin: { email: 'admin@sipas.demo', password: 'admin123', label: 'Admin Platform' },
+// Akun admin awal dibuat sekali saat data awal dibentuk. Aplikasi berjalan
+// sepenuhnya di peramban, jadi hash ini bukan rahasia produksi.
+export const BOOTSTRAP_ADMIN = {
+  email: 'admin@sipas.id',
+  phone: '081200000000',
+  passwordHash: '$2b$10$e7SOcqxHMH.bfdxhSYVbnO6TCF8zQT9DfR4SGr6bLVTOUKLlLhDV2',
 } as const;
 
 export const PRODUCT_IMAGE_MAX_KB = 500;
@@ -153,5 +153,3 @@ export function newAuditLog(
   };
 }
 
-export type SeededComplaint = Omit<Complaint, 'id' | 'createdAt' | 'updatedAt'>;
-export type SeededPromo = Omit<PromoCode, 'id' | 'createdAt' | 'updatedAt'>;

@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
-import { PackageSearch, SlidersHorizontal, X } from 'lucide-react';
+import { PackageSearch, SlidersHorizontal, Store, X } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Select } from '@/components/ui/input';
@@ -224,12 +224,21 @@ export function CatalogPage() {
 
           {pageItems.length === 0 ? (
             <div className="rounded-xl border border-border bg-surface">
-              <EmptyState
-                icon={PackageSearch}
-                title="Produk tidak ditemukan"
-                description="Coba kata kunci lain, ubah kategori, atau longgarkan filter harga."
-                action={<Button variant="outline" onClick={clearFilters}><X /> Hapus filter</Button>}
-              />
+              {verifiedMerchantIds.size === 0 ? (
+                <EmptyState
+                  icon={Store}
+                  title="Katalog masih kosong"
+                  description="Belum ada toko terverifikasi. Daftarkan toko Anda, lalu produk akan tampil di etalase ini setelah diverifikasi admin."
+                  action={<Link to="/daftar"><Button>Daftarkan Toko</Button></Link>}
+                />
+              ) : (
+                <EmptyState
+                  icon={PackageSearch}
+                  title="Produk tidak ditemukan"
+                  description="Coba kata kunci lain, ubah kategori, atau longgarkan filter harga."
+                  action={<Button variant="outline" onClick={clearFilters}><X /> Hapus filter</Button>}
+                />
+              )}
             </div>
           ) : (
             <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-3 xl:grid-cols-4">

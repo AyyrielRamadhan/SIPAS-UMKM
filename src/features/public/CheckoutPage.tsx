@@ -142,7 +142,7 @@ export function CheckoutPage() {
             <Alert variant="warning" className="mt-3">
               <span className="inline-flex items-start gap-1.5">
                 <Info className="mt-0.5 size-3.5 shrink-0" />
-                Mode demo: tidak ada uang yang benar-benar ditransfer. Gunakan bukti pembayaran simulasi.
+                Transfer ke rekening toko dengan nominal sesuai total tagihan. Pemilik toko memverifikasi bukti pembayaran secara manual.
               </span>
             </Alert>
           </div>
@@ -183,7 +183,7 @@ export function CheckoutPage() {
               <div className="flex justify-between"><dt className="text-muted-foreground">Subtotal</dt><dd className="font-medium text-navy">{formatCurrency(subtotal)}</dd></div>
               <div className="flex justify-between">
                 <dt className="text-muted-foreground">Diskon {promo ? `(${promo.code})` : ''}</dt>
-                <dd className={discount > 0 ? 'font-semibold text-emerald-600' : 'text-muted-foreground'}>{discount > 0 ? `− ${formatCurrency(discount)}` : '—'}</dd>
+                <dd className={discount > 0 ? 'font-semibold text-emerald-700' : 'text-muted-foreground'}>{discount > 0 ? `− ${formatCurrency(discount)}` : '-'}</dd>
               </div>
               <div className="flex justify-between border-t border-border pt-2 text-base">
                 <dt className="font-semibold text-navy">Total Tagihan</dt>
@@ -194,8 +194,8 @@ export function CheckoutPage() {
             <Button type="submit" className="mt-4 w-full" loading={submitting}>
               Buat Pesanan
             </Button>
-            <p className="mt-2 text-center text-[10px] leading-relaxed text-muted-foreground">
-              Dengan membuat pesanan, Anda menyetujui bahwa ini adalah transaksi simulasi akademik.
+            <p className="mt-2 text-center text-[11px] leading-relaxed text-muted-foreground">
+              Data pesanan tersimpan di peramban ini dan diteruskan ke dashboard toko.
             </p>
           </div>
         </aside>

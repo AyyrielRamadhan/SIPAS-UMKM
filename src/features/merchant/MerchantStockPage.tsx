@@ -158,7 +158,7 @@ export function MerchantStockPage() {
                         </TableCell>
                         <TableCell className="text-right font-semibold">{product.stock}</TableCell>
                         <TableCell className="text-right text-muted-foreground">{reserved}</TableCell>
-                        <TableCell className={`text-right font-bold ${empty ? 'text-danger' : low ? 'text-amber-600' : 'text-emerald-600'}`}>{available}</TableCell>
+                        <TableCell className={`text-right font-bold ${empty ? 'text-danger' : low ? 'text-amber-700' : 'text-emerald-700'}`}>{available}</TableCell>
                         <TableCell className="text-right text-muted-foreground">{product.minStock}</TableCell>
                         <TableCell>
                           {empty ? <Badge tone="danger">Habis</Badge> : low ? <Badge tone="warning">Menipis</Badge> : <Badge tone="success">Aman</Badge>}
@@ -192,7 +192,7 @@ export function MerchantStockPage() {
                         <div className="mt-1.5 grid grid-cols-3 gap-2 text-center text-[11px]">
                           <div><p className="text-muted-foreground">Fisik</p><p className="font-bold text-navy">{product.stock}</p></div>
                           <div><p className="text-muted-foreground">Ditahan</p><p className="font-bold text-navy">{reserved}</p></div>
-                          <div><p className="text-muted-foreground">Tersedia</p><p className={`font-bold ${low ? 'text-danger' : 'text-emerald-600'}`}>{available}</p></div>
+                          <div><p className="text-muted-foreground">Tersedia</p><p className={`font-bold ${low ? 'text-danger' : 'text-emerald-700'}`}>{available}</p></div>
                         </div>
                         <div className="mt-2 flex gap-1.5">
                           <Button size="sm" variant="outline" className="flex-1" onClick={() => openAdjust(product, 'out')}><Minus /> Kurangi</Button>

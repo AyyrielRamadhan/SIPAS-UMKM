@@ -4,7 +4,7 @@ import { Loader2 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
 export const buttonVariants = cva(
-  'inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-lg text-sm font-semibold transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40 focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 active:scale-[0.985] [&_svg]:size-4 [&_svg]:shrink-0',
+  'inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-lg text-sm font-semibold transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40 focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 active:scale-[0.985] max-sm:min-h-11 max-sm:min-w-11 [&_svg]:size-4 [&_svg]:shrink-0',
   {
     variants: {
       variant: {
@@ -15,7 +15,7 @@ export const buttonVariants = cva(
         ghost: 'text-navy hover:bg-muted',
         soft: 'bg-primary-50 text-primary hover:bg-primary-100',
         destructive: 'bg-danger text-white shadow-sm hover:bg-[#b91c1c]',
-        success: 'bg-success text-white shadow-sm hover:bg-[#15803d]',
+        success: 'bg-success text-white shadow-sm hover:bg-[#166534]',
         link: 'text-primary underline-offset-4 hover:underline',
       },
       size: {

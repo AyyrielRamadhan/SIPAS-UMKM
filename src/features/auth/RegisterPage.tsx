@@ -165,7 +165,7 @@ export function RegisterPage() {
         {step === 2 ? (
           <>
             <Field label="Nama Usaha / Toko" htmlFor="storeName" error={form.formState.errors.storeName?.message} required>
-              <Input id="storeName" placeholder="Contoh: Dapur Berkah" {...form.register('storeName')} />
+              <Input id="storeName" placeholder="Nama usaha Anda" {...form.register('storeName')} />
             </Field>
             <Field label="Deskripsi Toko" htmlFor="description" error={form.formState.errors.description?.message} required>
               <Textarea id="description" placeholder="Ceritakan produk unggulan dan keunikan toko Anda." {...form.register('description')} />
@@ -220,7 +220,7 @@ export function RegisterPage() {
             <div className="rounded-xl border border-border bg-muted/40 p-4">
               <p className="text-sm font-semibold text-navy">Rekening Pembayaran</p>
               <p className="mt-0.5 text-xs text-muted-foreground">
-                Pembeli akan mentransfer ke rekening ini. Data hanya simulasi.
+                Pembeli akan mentransfer ke rekening ini. Pastikan data rekening sudah benar.
               </p>
               <div className="mt-3 space-y-4">
                 <Field label="Nama Bank" htmlFor="bankName" error={form.formState.errors.bankName?.message} required>
@@ -244,8 +244,8 @@ export function RegisterPage() {
                 <Switch checked={agreed} onCheckedChange={setAgreed} label="Setuju pernyataan data benar" />
               </span>
               <span className="text-xs leading-relaxed text-muted-foreground">
-                Saya menyatakan data dan dokumen yang diisi benar, serta memahami bahwa aplikasi ini
-                merupakan demonstrasi akademik dan bukan layanan produksi.
+                Saya menyatakan data dan dokumen yang diisi benar dan dapat
+                dipertanggungjawabkan.
               </span>
             </label>
           </>

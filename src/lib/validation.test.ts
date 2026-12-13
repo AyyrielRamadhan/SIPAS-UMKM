@@ -12,7 +12,7 @@ import {
 
 describe('loginSchema', () => {
   it('menerima email dan kata sandi', () => {
-    expect(loginSchema.safeParse({ identifier: 'merchant@sipas.demo', password: 'merchant123' }).success).toBe(true);
+    expect(loginSchema.safeParse({ identifier: 'admin@sipas.id', password: 'contoh12345' }).success).toBe(true);
   });
 
   it('menolak kolom kosong', () => {

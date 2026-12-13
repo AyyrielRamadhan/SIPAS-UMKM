@@ -177,7 +177,7 @@ export function AdminVerificationsPage() {
             {history.map(({ record, merchant }) => (
               <li key={record.id} className="flex flex-wrap items-center gap-3 px-4 py-3">
                 <span className={`flex size-8 shrink-0 items-center justify-center rounded-full ${
-                  record.status === 'approved' ? 'bg-emerald-50 text-emerald-600' : record.status === 'rejected' ? 'bg-red-50 text-red-600' : 'bg-amber-50 text-amber-600'
+                  record.status === 'approved' ? 'bg-emerald-50 text-emerald-700' : record.status === 'rejected' ? 'bg-red-50 text-red-600' : 'bg-amber-50 text-amber-700'
                 }`}>
                   {record.status === 'approved' ? <CheckCircle2 className="size-4" /> : record.status === 'rejected' ? <XCircle className="size-4" /> : <Clock className="size-4" />}
                 </span>

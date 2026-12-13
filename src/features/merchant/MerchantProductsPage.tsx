@@ -147,7 +147,7 @@ export function MerchantProductsPage() {
                             </div>
                           </div>
                         </TableCell>
-                        <TableCell><Badge tone="muted">{categories.find((category) => category.id === product.categoryId)?.name ?? '—'}</Badge></TableCell>
+                        <TableCell><Badge tone="muted">{categories.find((category) => category.id === product.categoryId)?.name ?? '-'}</Badge></TableCell>
                         <TableCell className="text-right font-semibold">{formatCurrency(product.price)}</TableCell>
                         <TableCell className="text-right">
                           <span className={low ? 'font-bold text-danger' : 'font-semibold text-navy'}>{available}</span>

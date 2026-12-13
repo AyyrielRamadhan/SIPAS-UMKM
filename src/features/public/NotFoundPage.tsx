@@ -15,8 +15,8 @@ export function NotFoundPage() {
           Halaman tidak ditemukan
         </h1>
         <p className="mx-auto mt-3 max-w-md text-sm leading-relaxed text-muted-foreground">
-          Tautan mungkin salah ketik, sudah dipindahkan, atau data yang Anda cari tidak tersedia pada
-          demonstrasi ini. Gunakan navigasi berikut untuk kembali.
+          Tautan mungkin salah ketik, sudah dipindahkan, atau data yang Anda cari tidak tersedia.
+          Gunakan navigasi berikut untuk kembali.
         </p>
 
         <div className="mt-6 flex flex-wrap justify-center gap-2">
