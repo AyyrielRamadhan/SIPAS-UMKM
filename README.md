@@ -26,10 +26,6 @@ Aplikasi berjalan **sepenuhnya di peramban** (localStorage) dan tidak terhubung 
 
 Satu akun admin platform dibuat otomatis saat aplikasi pertama kali dijalankan. Akun ini diperlukan untuk memverifikasi toko yang mendaftar.
 
-| Peran | Email | Kata sandi |
-| --- | --- | --- |
-| Admin Platform | `admin@sipas.id` | `ayyrielganteng` |
-
 Pemilik toko membuat akun sendiri melalui halaman **Daftar Toko**. Pembeli tidak perlu akun untuk berbelanja.
 
 ## Kondisi Data Awal
@@ -143,19 +139,6 @@ Unit test mencakup logika inti yang tidak bergantung pada tampilan:
 ```bash
 npm test
 ```
-
-## Deployment ke GitHub Pages
-
-Workflow `.github/workflows/deploy.yml` akan menjalankan test, build, dan deploy setiap kali ada push ke branch `main` (atau melalui **Run workflow** manual).
-
-Langkah aktivasi sekali saja:
-
-1. Buka **Settings → Pages** pada repository GitHub.
-2. Pada **Build and deployment → Source**, pilih **GitHub Actions**.
-3. Push ke `main` dan tunggu workflow selesai.
-4. Buka <https://ayyrielramadhan.github.io/SIPAS-UMKM/>.
-
-`vite.config.ts` sudah menggunakan `base: '/SIPAS-UMKM/'` dan aplikasi memakai `HashRouter`, sehingga rute seperti `#/katalog` atau `#/admin/keluhan` tetap bekerja setelah halaman dimuat ulang. Service worker PWA juga memakai `navigateFallback` ke `index.html` di dalam basis tersebut.
 
 ## Struktur Proyek
 
