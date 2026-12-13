@@ -13,7 +13,10 @@ import {
   Store,
   TicketPercent,
 } from 'lucide-react';
+import { motion, useReducedMotion } from 'framer-motion';
 import { LinkButton } from '@/components/ui/link-button';
+import { Reveal, RevealText, Stagger, StaggerItem } from '@/components/shared/motion';
+import { SafeImage } from '@/components/shared/media';
 import { Input } from '@/components/ui/input';
 import { Badge } from '@/components/ui/badge';
 import { ProductCard } from '@/components/shared/misc';
@@ -21,7 +24,7 @@ import { SectionHeading, TextLink } from '@/components/shared/page';
 import { PublicCtaBand } from '@/layouts/PublicLayout';
 import { useAppStore } from '@/store';
 import { availableStockMap } from '@/lib/stock';
-import { formatNumber } from '@/lib/utils';
+import { formatCurrency, formatNumber } from '@/lib/utils';
 import { useAddToCart } from '@/features/cart/use-add-to-cart';
 import { useDocumentTitle } from '@/hooks';
 
@@ -64,6 +67,7 @@ const reportFields = [
 
 export function LandingPage() {
   useDocumentTitle('Kelola Usaha Lebih Mudah');
+  const reduceMotion = useReducedMotion();
   const navigate = useNavigate();
   const [query, setQuery] = useState('');
   const products = useAppStore((state) => state.products);
@@ -103,8 +107,9 @@ export function LandingPage() {
         <div className="container-app grid gap-10 py-14 sm:py-16 lg:grid-cols-[1.05fr_0.95fr] lg:items-center lg:gap-14 lg:py-20">
           <div>
             <h1 className="max-w-2xl text-3xl font-extrabold leading-[1.1] tracking-tight text-navy sm:text-4xl lg:text-5xl">
-              Kelola toko Anda dari etalase sampai laporan.
+              <RevealText text="Kelola toko Anda dari etalase sampai laporan." />
             </h1>
+            <Reveal delay={0.15}>
             <p className="mt-5 max-w-xl text-base leading-relaxed text-muted-foreground sm:text-lg">
               SIPAS-UMKM menyatukan profil toko, katalog produk, stok, kode promo, pesanan,
               verifikasi pembayaran, dan laporan penjualan dalam satu dashboard.
@@ -154,8 +159,21 @@ export function LandingPage() {
                 <CreditCard className="size-4 text-primary" /> Pembayaran diverifikasi manual
               </span>
             </div>
+
+            <p className="mt-4 text-xs text-muted-foreground">
+              Sudah punya akun?{' '}
+              <Link to="/auth/login?role=merchant" className="font-semibold text-primary hover:underline">
+                Masuk Pemilik UMKM
+              </Link>
+              {' · '}
+              <Link to="/auth/login?role=admin" className="font-semibold text-primary hover:underline">
+                Masuk Admin
+              </Link>
+            </p>
+            </Reveal>
           </div>
 
+          <Reveal y={24} delay={0.1}>
           <div className="rounded-2xl border border-border bg-canvas p-5 sm:p-6">
             <div className="flex items-start justify-between gap-4">
               <div>
@@ -163,9 +181,19 @@ export function LandingPage() {
                 <p className="mt-0.5 text-xs text-muted-foreground">Data yang tampil diambil langsung dari aplikasi.</p>
               </div>
               <div className="flex items-end gap-1" aria-hidden="true">
-                <span className="h-3 w-1.5 rounded-sm bg-primary" />
-                <span className="h-5 w-1.5 rounded-sm bg-primary" />
-                <span className="h-7 w-1.5 rounded-sm bg-accent" />
+                {[
+                  { cls: 'h-3 bg-primary', d: 0 },
+                  { cls: 'h-5 bg-primary', d: 0.12 },
+                  { cls: 'h-7 bg-accent', d: 0.24 },
+                ].map((bar, i) => (
+                  <motion.span
+                    key={i}
+                    className={`w-1.5 origin-bottom rounded-sm ${bar.cls}`}
+                    initial={reduceMotion ? undefined : { scaleY: 0 }}
+                    animate={reduceMotion ? undefined : { scaleY: 1 }}
+                    transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1], delay: 0.3 + bar.d }}
+                  />
+                ))}
               </div>
             </div>
 
@@ -206,7 +234,25 @@ export function LandingPage() {
                 </div>
               )}
             </div>
+
+            {featured.length > 0 ? (
+              <div className="mt-4">
+                <p className="text-xs font-bold uppercase tracking-wider text-muted-foreground">Baru di etalase</p>
+                <ul className="mt-2 space-y-2">
+                  {featured.slice(0, 3).map((product) => (
+                    <li key={product.id}>
+                      <Link to={`/produk/${product.id}`} className="flex items-center gap-3 rounded-xl border border-border bg-surface p-2.5 transition-colors hover:border-primary/40">
+                        <SafeImage src={product.image} alt={product.name} className="size-10 shrink-0 rounded-lg" />
+                        <span className="min-w-0 flex-1 truncate text-sm font-medium text-navy">{product.name}</span>
+                        <span className="shrink-0 text-sm font-bold text-navy">{formatCurrency(product.price)}</span>
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ) : null}
           </div>
+          </Reveal>
         </div>
       </section>
 
@@ -218,7 +264,8 @@ export function LandingPage() {
             description="Empat bagian utama, dari pendaftaran toko sampai laporan yang siap diunduh."
           />
           <div className="mt-8 grid gap-4 lg:grid-cols-[1.1fr_1fr]">
-            <div className="rounded-2xl border border-border bg-surface p-6 sm:p-8">
+            <Reveal>
+            <div className="h-full rounded-2xl border border-border bg-surface p-6 sm:p-8">
               <span className="flex size-12 items-center justify-center rounded-xl bg-primary-50 text-primary">
                 <Store className="size-6" />
               </span>
@@ -234,18 +281,21 @@ export function LandingPage() {
                 Mulai daftarkan toko <ArrowRight className="size-4" />
               </Link>
             </div>
+            </Reveal>
 
-            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
+            <Stagger className="grid gap-4 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2" delay={0.1}>
               {capabilities.slice(1).map((item) => (
-                <div key={item.title} className="rounded-xl border border-border bg-surface p-5">
-                  <span className="flex size-9 items-center justify-center rounded-lg bg-muted text-navy">
-                    <item.icon className="size-4" />
-                  </span>
-                  <h3 className="mt-4 text-sm font-semibold text-navy">{item.title}</h3>
-                  <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">{item.text}</p>
-                </div>
+                <StaggerItem key={item.title} className="h-full">
+                  <div className="h-full rounded-xl border border-border bg-surface p-5">
+                    <span className="flex size-9 items-center justify-center rounded-lg bg-muted text-navy">
+                      <item.icon className="size-4" />
+                    </span>
+                    <h3 className="mt-4 text-sm font-semibold text-navy">{item.title}</h3>
+                    <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">{item.text}</p>
+                  </div>
+                </StaggerItem>
               ))}
-            </div>
+            </Stagger>
           </div>
         </div>
       </section>
@@ -257,24 +307,25 @@ export function LandingPage() {
             title="Kategori usaha"
             description="Enam kategori disiapkan agar pembeli lebih mudah menemukan produk."
           />
-          <div className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
+          <Stagger className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
             {activeCategories.map((category) => {
               const count = publicProducts.filter((product) => product.categoryId === category.id).length;
               return (
-                <Link
-                  key={category.id}
-                  to={`/katalog?kategori=${category.id}`}
-                  className="group rounded-xl border border-border bg-canvas p-4 transition-colors hover:border-primary/40"
-                >
-                  <span className="flex size-9 items-center justify-center rounded-lg bg-surface text-primary">
-                    <Boxes className="size-4" />
-                  </span>
-                  <h3 className="mt-3 text-sm font-semibold text-navy group-hover:text-primary">{category.name}</h3>
-                  <p className="mt-0.5 text-xs text-muted-foreground">{count} produk</p>
-                </Link>
+                <StaggerItem key={category.id} className="h-full">
+                  <Link
+                    to={`/katalog?kategori=${category.id}`}
+                    className="group block h-full rounded-xl border border-border bg-canvas p-4 transition-colors hover:border-primary/40"
+                  >
+                    <span className="flex size-9 items-center justify-center rounded-lg bg-surface text-primary">
+                      <Boxes className="size-4" />
+                    </span>
+                    <h3 className="mt-3 text-sm font-semibold text-navy group-hover:text-primary">{category.name}</h3>
+                    <p className="mt-0.5 text-xs text-muted-foreground">{count} produk</p>
+                  </Link>
+                </StaggerItem>
               );
             })}
-          </div>
+          </Stagger>
         </div>
       </section>
 
@@ -301,18 +352,20 @@ export function LandingPage() {
               </LinkButton>
             </div>
           ) : (
-            <div className="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+            <Stagger className="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
               {featured.map((product) => (
-                <ProductCard
-                  key={product.id}
-                  product={product}
-                  merchant={merchants.find((item) => item.id === product.merchantId)}
-                  category={categories.find((item) => item.id === product.categoryId)}
-                  available={available.get(product.id) ?? 0}
-                  onAdd={() => add(product.id)}
-                />
+                <StaggerItem key={product.id} className="h-full">
+                  <ProductCard
+                    className="h-full"
+                    product={product}
+                    merchant={merchants.find((item) => item.id === product.merchantId)}
+                    category={categories.find((item) => item.id === product.categoryId)}
+                    available={available.get(product.id) ?? 0}
+                    onAdd={() => add(product.id)}
+                  />
+                </StaggerItem>
               ))}
-            </div>
+            </Stagger>
           )}
         </div>
       </section>
@@ -324,19 +377,31 @@ export function LandingPage() {
             title="Alur kerja"
             description="Empat langkah yang mengikuti proses bisnis toko sehari-hari."
           />
-          <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {steps.map((step, index) => (
-              <div key={step.title} className="rounded-xl border border-border bg-canvas p-5">
-                <span className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-primary">
-                  <span className="flex size-6 items-center justify-center rounded-md bg-primary-50 text-[11px]">
-                    {index + 1}
-                  </span>
-                  Langkah {index + 1}
-                </span>
-                <h3 className="mt-3 text-sm font-semibold text-navy">{step.title}</h3>
-                <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">{step.text}</p>
-              </div>
-            ))}
+          <div className="relative mt-8">
+            <motion.div
+              aria-hidden="true"
+              className="absolute left-0 right-0 top-0 hidden h-0.5 origin-left rounded-full bg-primary/25 sm:block lg:top-5"
+              initial={reduceMotion ? undefined : { scaleX: 0 }}
+              whileInView={reduceMotion ? undefined : { scaleX: 1 }}
+              viewport={{ once: true, margin: '0px 0px -10% 0px' }}
+              transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
+            />
+            <Stagger className="relative grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+              {steps.map((step, index) => (
+                <StaggerItem key={step.title} className="h-full">
+                  <div className="h-full rounded-xl border border-border bg-canvas p-5">
+                    <span className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-primary">
+                      <span className="flex size-6 items-center justify-center rounded-md bg-primary-50 text-[11px]">
+                        {index + 1}
+                      </span>
+                      Langkah {index + 1}
+                    </span>
+                    <h3 className="mt-3 text-sm font-semibold text-navy">{step.title}</h3>
+                    <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">{step.text}</p>
+                  </div>
+                </StaggerItem>
+              ))}
+            </Stagger>
           </div>
         </div>
       </section>
@@ -350,7 +415,7 @@ export function LandingPage() {
                 title="Untuk pemilik UMKM"
                 description="Semua yang dibutuhkan untuk mencatat penjualan tanpa spreadsheet terpisah."
               />
-              <ul className="mt-6 space-y-3">
+              <Stagger className="mt-6 space-y-3">
                 {[
                   'Kelola produk, harga, dan stok minimum dengan peringatan otomatis.',
                   'Buat kode promo persentase atau nominal dengan kuota dan masa berlaku.',
@@ -358,18 +423,27 @@ export function LandingPage() {
                   'Pantau pesanan masuk dan status pemrosesannya.',
                   'Unduh laporan penjualan dalam format CSV atau Excel.',
                 ].map((item) => (
-                  <li key={item} className="flex items-start gap-3 text-sm leading-relaxed text-muted-foreground">
-                    <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-primary" />
-                    {item}
-                  </li>
+                  <StaggerItem key={item}>
+                    <div className="flex items-start gap-3 text-sm leading-relaxed text-muted-foreground">
+                      <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-primary" />
+                      {item}
+                    </div>
+                  </StaggerItem>
                 ))}
-              </ul>
+              </Stagger>
               <div className="mt-6 flex flex-wrap gap-3">
                 <LinkButton to="/daftar">Daftarkan toko</LinkButton>
-                <LinkButton to="/auth/login" variant="outline">Masuk ke dashboard</LinkButton>
+                <LinkButton to="/auth/login?role=merchant" variant="outline">Masuk ke dashboard</LinkButton>
               </div>
+              <p className="mt-4 text-xs text-muted-foreground">
+                Admin platform?{' '}
+                <Link to="/auth/login?role=admin" className="font-semibold text-primary hover:underline">
+                  Masuk sebagai Admin
+                </Link>
+              </p>
             </div>
 
+            <Reveal delay={0.1}>
             <div className="rounded-2xl border border-border bg-surface p-6 sm:p-8">
               <div className="flex items-start justify-between gap-4">
                 <div>
@@ -381,21 +455,24 @@ export function LandingPage() {
                 </div>
                 <Badge tone="muted" className="shrink-0">CSV / XLSX</Badge>
               </div>
-              <ul className="mt-5 divide-y divide-border rounded-xl border border-border">
+              <Stagger className="mt-5 divide-y divide-border rounded-xl border border-border">
                 {reportFields.map((field) => (
-                  <li key={field} className="flex items-center gap-3 px-4 py-3 text-sm text-navy">
-                    <span className="flex size-7 items-center justify-center rounded-md bg-muted">
-                      <BarChart3 className="size-3.5 text-primary" />
-                    </span>
-                    {field}
-                  </li>
+                  <StaggerItem key={field}>
+                    <div className="flex items-center gap-3 px-4 py-3 text-sm text-navy">
+                      <span className="flex size-7 items-center justify-center rounded-md bg-muted">
+                        <BarChart3 className="size-3.5 text-primary" />
+                      </span>
+                      {field}
+                    </div>
+                  </StaggerItem>
                 ))}
-              </ul>
+              </Stagger>
               <div className="mt-4 flex items-center gap-2 rounded-lg bg-primary-50 px-3 py-2.5 text-xs leading-relaxed text-primary">
                 <TicketPercent className="size-4 shrink-0" />
                 Kode promo dan diskon ikut tercatat pada pesanan yang memakainya.
               </div>
             </div>
+            </Reveal>
           </div>
         </div>
       </section>

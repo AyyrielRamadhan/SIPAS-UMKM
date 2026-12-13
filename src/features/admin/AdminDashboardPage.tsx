@@ -25,6 +25,7 @@ import {
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { EmptyState, PageHeader, StatCard, TextLink } from '@/components/shared/page';
+import { Reveal } from '@/components/shared/motion';
 import { ComplaintPriorityBadge, ComplaintStatusBadge } from '@/components/shared/status-badge';
 import { useAppStore } from '@/store';
 import { completedOrders, monthlySeries, summarizeOrders } from '@/lib/report';
@@ -94,12 +95,13 @@ export function AdminDashboardPage() {
       />
 
       <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
-        <StatCard label="Total UMKM" value={merchants.length} icon={Store} tone="primary" hint={`${merchants.filter((merchant) => merchant.status === 'verified').length} terverifikasi`} />
-        <StatCard label="Menunggu verifikasi" value={pendingVerifications.length} icon={ClipboardCheck} tone="accent" hint="Pengajuan baru" />
-        <StatCard label="Keluhan terbuka" value={openComplaints.length} icon={MessageSquareWarning} tone={openComplaints.length > 0 ? 'danger' : 'success'} hint="Perlu ditangani" />
-        <StatCard label="GMV bulan ini" value={formatCurrency(thisMonth.revenue)} icon={CircleDollarSign} tone="success" hint={`${thisMonth.transactions} transaksi selesai`} />
+        <StatCard index={0} label="Total UMKM" value={merchants.length} icon={Store} tone="primary" hint={`${merchants.filter((merchant) => merchant.status === 'verified').length} terverifikasi`} />
+        <StatCard index={1} label="Menunggu verifikasi" value={pendingVerifications.length} icon={ClipboardCheck} tone="accent" hint="Pengajuan baru" />
+        <StatCard index={2} label="Keluhan terbuka" value={openComplaints.length} icon={MessageSquareWarning} tone={openComplaints.length > 0 ? 'danger' : 'success'} hint="Perlu ditangani" />
+        <StatCard index={3} label="GMV bulan ini" value={formatCurrency(thisMonth.revenue)} icon={CircleDollarSign} tone="success" hint={`${thisMonth.transactions} transaksi selesai`} />
       </div>
 
+      <Reveal>
       <div className="grid gap-4 lg:grid-cols-[1.5fr_1fr]">
         <div className="rounded-xl border border-border bg-surface p-4">
           <div className="flex items-start justify-between gap-2">
@@ -153,7 +155,9 @@ export function AdminDashboardPage() {
           )}
         </div>
       </div>
+      </Reveal>
 
+      <Reveal delay={0.05}>
       <div className="grid gap-4 lg:grid-cols-2">
         <div className="overflow-hidden rounded-xl border border-border bg-surface">
           <div className="flex items-center justify-between border-b border-border px-4 py-3">
@@ -213,7 +217,9 @@ export function AdminDashboardPage() {
           )}
         </div>
       </div>
+      </Reveal>
 
+      <Reveal delay={0.05}>
       <div className="overflow-hidden rounded-xl border border-border bg-surface">
         <div className="flex items-center justify-between border-b border-border px-4 py-3">
           <div>
@@ -236,6 +242,7 @@ export function AdminDashboardPage() {
           </ul>
         )}
       </div>
+      </Reveal>
 
       <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-border bg-muted/30 p-4 text-xs text-muted-foreground">
         <p>Data platform pada peramban ini: {orders.length} pesanan · {complaints.length} keluhan · {auditLogs.length} log aktivitas.</p>

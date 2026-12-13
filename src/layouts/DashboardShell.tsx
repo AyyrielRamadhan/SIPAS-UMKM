@@ -1,9 +1,10 @@
 import { useEffect, useState } from 'react';
-import { NavLink } from 'react-router-dom';
+import { NavLink, useLocation } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { LogOut, Menu, X } from 'lucide-react';
 import { toast } from 'sonner';
 import { BrandLogo } from '@/components/shared/brand';
+import { PageFade } from '@/components/shared/motion';
 import { Avatar } from '@/components/shared/misc';
 import { NotificationBell } from '@/components/shared/notification-bell';
 import { useAppStore } from '@/store';
@@ -32,6 +33,7 @@ export function DashboardShell({
   children: React.ReactNode;
 }) {
   const [mobileOpen, setMobileOpen] = useState(false);
+  const location = useLocation();
   const session = useAppStore((state) => state.session);
   const users = useAppStore((state) => state.users);
   const merchants = useAppStore((state) => state.merchants);
@@ -192,7 +194,9 @@ export function DashboardShell({
           </div>
         </header>
 
-        <main className="mx-auto w-full max-w-7xl px-4 py-6 sm:px-6 lg:px-8">{children}</main>
+        <main className="mx-auto w-full max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
+          <PageFade key={location.pathname}>{children}</PageFade>
+        </main>
 
         <footer className="mx-auto w-full max-w-7xl px-4 pb-6 text-center text-xs text-muted-foreground sm:px-6 lg:px-8">
           SIPAS-UMKM · Data tersimpan di peramban ini

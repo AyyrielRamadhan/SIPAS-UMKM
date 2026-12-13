@@ -5,6 +5,7 @@ import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Select } from '@/components/ui/input';
 import { EmptyState } from '@/components/shared/page';
+import { Reveal, Stagger, StaggerItem } from '@/components/shared/motion';
 import { Pagination, ProductCard, SearchInput } from '@/components/shared/misc';
 import { useAppStore } from '@/store';
 import { availableStockMap } from '@/lib/stock';
@@ -93,6 +94,7 @@ export function CatalogPage() {
 
   return (
     <div className="container-app py-8">
+      <Reveal>
       <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
         <div>
           <p className="text-xs font-bold uppercase tracking-[0.18em] text-primary">Etalase publik</p>
@@ -105,6 +107,7 @@ export function CatalogPage() {
           <SearchInput value={search} onChange={(value) => { setSearch(value); setPage(1); }} className="w-full sm:w-64" placeholder="Cari produk atau toko…" />
         </div>
       </div>
+      </Reveal>
 
       <div className="mt-6 grid gap-6 lg:grid-cols-[220px_1fr]">
         <aside className="hidden lg:block">
@@ -241,18 +244,20 @@ export function CatalogPage() {
               )}
             </div>
           ) : (
-            <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-3 xl:grid-cols-4">
+            <Stagger key={`${safePage}-${categoryId}-${debouncedSearch}-${sort}-${maxPrice}`} className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-3 xl:grid-cols-4">
               {pageItems.map((product) => (
-                <ProductCard
-                  key={product.id}
-                  product={product}
-                  merchant={merchants.find((item) => item.id === product.merchantId)}
-                  category={categories.find((item) => item.id === product.categoryId)}
-                  available={available.get(product.id) ?? 0}
-                  onAdd={() => add(product.id)}
-                />
+                <StaggerItem key={product.id} className="h-full">
+                  <ProductCard
+                    className="h-full"
+                    product={product}
+                    merchant={merchants.find((item) => item.id === product.merchantId)}
+                    category={categories.find((item) => item.id === product.categoryId)}
+                    available={available.get(product.id) ?? 0}
+                    onAdd={() => add(product.id)}
+                  />
+                </StaggerItem>
               ))}
-            </div>
+            </Stagger>
           )}
 
           {filtered.length > 0 ? (

@@ -4,6 +4,7 @@ import { ArrowRight, CreditCard, History, PackageSearch, ReceiptText, Search, Tr
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { EmptyState, PageHeader } from '@/components/shared/page';
+import { Reveal, Stagger, StaggerItem } from '@/components/shared/motion';
 import { OrderStatusBadge, PaymentStatusBadge } from '@/components/shared/status-badge';
 import { useAppStore } from '@/store';
 import { formatCurrency, formatDateTime, normalizePhone } from '@/lib/utils';
@@ -44,6 +45,7 @@ export function PurchaseHistoryPage() {
           description="Masukkan nomor WhatsApp yang digunakan saat memesan untuk melihat seluruh riwayat transaksi Anda."
         />
 
+        <Reveal delay={0.08}>
         <div className="mt-8 rounded-2xl border border-border bg-surface p-5 sm:p-6">
           <form onSubmit={handleSearch} className="flex flex-col gap-3 sm:flex-row">
             <div className="relative flex-1">
@@ -67,6 +69,7 @@ export function PurchaseHistoryPage() {
             Data riwayat membaca pesanan yang tersimpan di peramban ini.
           </p>
         </div>
+        </Reveal>
 
         {hasSearched ? (
           <div className="mt-8">
@@ -82,14 +85,15 @@ export function PurchaseHistoryPage() {
             ) : (
               <>
                 <p className="mb-4 text-sm text-muted-foreground">{phoneResults.length} pesanan ditemukan.</p>
-                <div className="space-y-3">
+                <Stagger className="space-y-3">
                   {phoneResults.map((order) => {
                     const merchant = merchants.find((item) => item.id === order.merchantId);
                     const items = orderItems.filter((item) => item.orderId === order.id);
                     const totalQty = items.reduce((sum, item) => sum + item.qty, 0);
                     const firstItem = items[0];
                     return (
-                      <div key={order.id} className="rounded-2xl border border-border bg-surface p-4 sm:p-5">
+                      <StaggerItem key={order.id}>
+                      <div className="rounded-2xl border border-border bg-surface p-4 sm:p-5">
                         <div className="flex flex-wrap items-start justify-between gap-3">
                           <div>
                             <p className="font-mono text-sm font-bold text-navy">{order.invoice}</p>
@@ -134,24 +138,27 @@ export function PurchaseHistoryPage() {
                           </div>
                         ) : null}
                       </div>
+                      </StaggerItem>
                     );
                   })}
-                </div>
+                </Stagger>
               </>
             )}
           </div>
         ) : (
-          <div className="mt-8 grid gap-4 sm:grid-cols-3">
+          <Stagger className="mt-8 grid gap-4 sm:grid-cols-3">
             {features.map((item) => (
-              <div key={item.title} className="rounded-2xl border border-border bg-surface p-6">
-                <span className="inline-flex size-12 items-center justify-center rounded-xl bg-primary-50 text-primary">
-                  <item.icon className="size-6" />
-                </span>
-                <h3 className="mt-4 text-base font-bold text-navy">{item.title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{item.text}</p>
-              </div>
+              <StaggerItem key={item.title} className="h-full">
+                <div className="h-full rounded-2xl border border-border bg-surface p-6">
+                  <span className="inline-flex size-12 items-center justify-center rounded-xl bg-primary-50 text-primary">
+                    <item.icon className="size-6" />
+                  </span>
+                  <h3 className="mt-4 text-base font-bold text-navy">{item.title}</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{item.text}</p>
+                </div>
+              </StaggerItem>
             ))}
-          </div>
+          </Stagger>
         )}
       </div>
     </div>

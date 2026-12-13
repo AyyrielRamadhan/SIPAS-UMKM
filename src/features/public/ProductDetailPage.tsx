@@ -23,6 +23,7 @@ import { Alert } from '@/components/ui/alert';
 import { EmptyState } from '@/components/shared/page';
 import { ProductCard, QtyStepper } from '@/components/shared/misc';
 import { SafeImage } from '@/components/shared/media';
+import { Reveal, RevealImage, Stagger, StaggerItem } from '@/components/shared/motion';
 import { useAppStore } from '@/store';
 import { availableStock } from '@/lib/stock';
 import { formatCurrency, formatNumber } from '@/lib/utils';
@@ -100,9 +101,9 @@ export function ProductDetailPage() {
 
       <div className="mt-4 grid gap-6 lg:grid-cols-[1.05fr_0.95fr]">
         <div>
-          <div className="overflow-hidden rounded-2xl border border-border bg-surface">
+          <RevealImage className="rounded-2xl border border-border bg-surface">
             <SafeImage src={product.image} alt={product.name} className="aspect-[4/3] w-full" />
-          </div>
+          </RevealImage>
           <div className="mt-3 grid grid-cols-3 gap-2 text-[11px] text-muted-foreground">
             <div className="flex items-center gap-1.5 rounded-lg border border-border bg-surface px-2.5 py-2">
               <ShieldCheck className="size-3.5 text-primary" /> Toko terverifikasi
@@ -116,7 +117,7 @@ export function ProductDetailPage() {
           </div>
         </div>
 
-        <div>
+        <Reveal delay={0.08}>
           <div className="flex flex-wrap items-center gap-2">
             {category ? <Badge>{category.name}</Badge> : null}
             {available <= 0 ? <Badge tone="danger">Stok habis</Badge> : null}
@@ -181,7 +182,7 @@ export function ProductDetailPage() {
               <p><strong className="text-navy">Transfer atau QRIS.</strong> Unggah bukti pembayaran, lalu toko akan memverifikasi dalam 1×24 jam.</p>
             </div>
           </div>
-        </div>
+        </Reveal>
       </div>
 
       <div className="mt-8 grid gap-6 lg:grid-cols-[1.4fr_0.6fr]">
@@ -256,18 +257,20 @@ export function ProductDetailPage() {
               Lihat semua <ChevronRight className="size-3.5" />
             </Link>
           </div>
-          <div className="mt-4 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
+          <Stagger className="mt-4 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
             {related.map((item) => (
-              <ProductCard
-                key={item.id}
-                product={item}
-                merchant={merchants.find((entry) => entry.id === item.merchantId)}
-                category={categories.find((entry) => entry.id === item.categoryId)}
-                available={availableStock(item, orders, orderItems)}
-                onAdd={() => add(item.id)}
-              />
+              <StaggerItem key={item.id} className="h-full">
+                <ProductCard
+                  className="h-full"
+                  product={item}
+                  merchant={merchants.find((entry) => entry.id === item.merchantId)}
+                  category={categories.find((entry) => entry.id === item.categoryId)}
+                  available={availableStock(item, orders, orderItems)}
+                  onAdd={() => add(item.id)}
+                />
+              </StaggerItem>
             ))}
-          </div>
+          </Stagger>
         </section>
       ) : null}
 

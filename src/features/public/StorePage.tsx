@@ -6,6 +6,7 @@ import { Button } from '@/components/ui/button';
 import { EmptyState } from '@/components/shared/page';
 import { ProductCard } from '@/components/shared/misc';
 import { SafeImage } from '@/components/shared/media';
+import { Reveal, RevealImage, Stagger, StaggerItem } from '@/components/shared/motion';
 import { useAppStore } from '@/store';
 import { availableStockMap } from '@/lib/stock';
 import { useAddToCart } from '@/features/cart/use-add-to-cart';
@@ -50,11 +51,13 @@ export function StorePage() {
       <div className="border-b border-border bg-surface">
         <div className="container-app py-8">
           <div className="flex flex-col gap-5 sm:flex-row sm:items-start">
-            <SafeImage
-              src={merchant.storePhoto}
-              alt={merchant.storeName}
-              className="h-28 w-full rounded-2xl sm:w-44"
-            />
+            <RevealImage className="shrink-0 rounded-2xl">
+              <SafeImage
+                src={merchant.storePhoto}
+                alt={merchant.storeName}
+                className="h-28 w-full rounded-2xl sm:w-44"
+              />
+            </RevealImage>
             <div className="min-w-0 flex-1">
               <div className="flex flex-wrap items-center gap-2">
                 <Badge tone="success"><BadgeCheck className="size-3" /> Terverifikasi</Badge>
@@ -80,6 +83,7 @@ export function StorePage() {
       </div>
 
       <div className="container-app py-8">
+        <Reveal>
         <div className="flex items-end justify-between gap-3">
           <div>
             <h2 className="text-lg font-bold tracking-tight text-navy">Etalase produk</h2>
@@ -87,6 +91,7 @@ export function StorePage() {
           </div>
           <Badge tone="muted"><ShieldCheck className="size-3" /> Stok diperbarui otomatis</Badge>
         </div>
+        </Reveal>
 
         {storeProducts.length === 0 ? (
           <div className="mt-4 rounded-xl border border-border bg-surface">
@@ -97,18 +102,20 @@ export function StorePage() {
             />
           </div>
         ) : (
-          <div className="mt-4 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
+          <Stagger className="mt-4 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
             {storeProducts.map((product) => (
-              <ProductCard
-                key={product.id}
-                product={product}
-                merchant={merchant}
-                category={categories.find((item) => item.id === product.categoryId)}
-                available={available.get(product.id) ?? 0}
-                onAdd={() => add(product.id)}
-              />
+              <StaggerItem key={product.id} className="h-full">
+                <ProductCard
+                  className="h-full"
+                  product={product}
+                  merchant={merchant}
+                  category={categories.find((item) => item.id === product.categoryId)}
+                  available={available.get(product.id) ?? 0}
+                  onAdd={() => add(product.id)}
+                />
+              </StaggerItem>
             ))}
-          </div>
+          </Stagger>
         )}
       </div>
       {dialog}

@@ -26,6 +26,7 @@ import {
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { EmptyState, PageHeader, StatCard, TextLink } from '@/components/shared/page';
+import { Reveal } from '@/components/shared/motion';
 import { OrderStatusBadge, PaymentStatusBadge } from '@/components/shared/status-badge';
 import { useAppStore } from '@/store';
 import { merchantForUser } from '@/store/selectors';
@@ -126,17 +127,19 @@ export function MerchantDashboardPage() {
 
       <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
         <StatCard
+          index={0}
           label="Pendapatan bulan ini"
           value={formatCurrency(thisMonth.revenue)}
           icon={Wallet}
           tone="primary"
           trend={{ value: revenueTrend, label: 'vs bulan lalu' }}
         />
-        <StatCard label="Pesanan selesai" value={thisMonth.transactions} icon={ClipboardList} hint={`${prevMonth.transactions} bulan lalu`} tone="success" />
-        <StatCard label="Perlu verifikasi" value={pendingVerification.length} icon={Clock} hint="Bukti pembayaran baru" tone="accent" />
-        <StatCard label="Stok menipis" value={lowStock.length} icon={AlertTriangle} hint="Produk di bawah minimum" tone={lowStock.length > 0 ? 'danger' : 'navy'} />
+        <StatCard index={1} label="Pesanan selesai" value={thisMonth.transactions} icon={ClipboardList} hint={`${prevMonth.transactions} bulan lalu`} tone="success" />
+        <StatCard index={2} label="Perlu verifikasi" value={pendingVerification.length} icon={Clock} hint="Bukti pembayaran baru" tone="accent" />
+        <StatCard index={3} label="Stok menipis" value={lowStock.length} icon={AlertTriangle} hint="Produk di bawah minimum" tone={lowStock.length > 0 ? 'danger' : 'navy'} />
       </div>
 
+      <Reveal>
       <div className="grid gap-4 lg:grid-cols-[1.5fr_1fr]">
         <div className="rounded-xl border border-border bg-surface p-4">
           <div className="flex items-start justify-between gap-2">
@@ -208,7 +211,9 @@ export function MerchantDashboardPage() {
           </div>
         </div>
       </div>
+      </Reveal>
 
+      <Reveal delay={0.05}>
       <div className="grid gap-4 lg:grid-cols-[1.5fr_1fr]">
         <div className="overflow-hidden rounded-xl border border-border bg-surface">
           <div className="flex items-center justify-between border-b border-border px-4 py-3">
@@ -298,6 +303,7 @@ export function MerchantDashboardPage() {
           </div>
         </div>
       </div>
+      </Reveal>
 
       <MerchantOrderDialog
         order={liveSelected}

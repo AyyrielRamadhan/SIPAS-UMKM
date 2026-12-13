@@ -2,14 +2,16 @@ import { useEffect, useState } from 'react';
 import { Link, Navigate, useNavigate, useSearchParams } from 'react-router-dom';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { Eye, EyeOff, LogIn } from 'lucide-react';
+import { Eye, EyeOff, LogIn, ShieldCheck, Store } from 'lucide-react';
 import { toast } from 'sonner';
 import { Button } from '@/components/ui/button';
 import { Field, Input } from '@/components/ui/input';
 import { Alert } from '@/components/ui/alert';
 import { loginSchema, type LoginValues } from '@/lib/validation';
+import { PageFade } from '@/components/shared/motion';
 import { useAppStore } from '@/store';
 import { useDocumentTitle } from '@/hooks';
+import { cn } from '@/lib/utils';
 
 export function LoginPage() {
   useDocumentTitle('Masuk');
@@ -20,8 +22,19 @@ export function LoginPage() {
   const session = useAppStore((state) => state.session);
   const merchants = useAppStore((state) => state.merchants);
   const navigate = useNavigate();
-  const [searchParams] = useSearchParams();
+  const [searchParams, setSearchParams] = useSearchParams();
   const nextPath = searchParams.get('next');
+  const [roleTab, setRoleTab] = useState<'merchant' | 'admin'>(
+    () => (searchParams.get('role') === 'admin' ? 'admin' : 'merchant'),
+  );
+
+  const selectRoleTab = (role: 'merchant' | 'admin') => {
+    setRoleTab(role);
+    const next = new URLSearchParams(searchParams);
+    if (role === 'admin') next.set('role', 'admin');
+    else next.delete('role');
+    setSearchParams(next, { replace: true });
+  };
 
   const form = useForm<LoginValues>({
     resolver: zodResolver(loginSchema),
@@ -65,8 +78,56 @@ export function LoginPage() {
       <p className="text-xs font-bold uppercase tracking-[0.18em] text-primary">Autentikasi</p>
       <h1 className="mt-2 text-2xl font-bold tracking-tight text-navy sm:text-3xl">Masuk ke akun Anda</h1>
       <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-        Gunakan akun Pemilik UMKM atau Admin Platform. Pelanggan tidak perlu masuk untuk berbelanja.
+        Gunakan akun Pemilik UMKM atau Admin Platform sesuai peran Anda. Pelanggan tidak perlu
+        masuk untuk berbelanja.
       </p>
+
+      <div
+        role="tablist"
+        aria-label="Jenis akun"
+        className="mt-6 grid grid-cols-2 gap-1 rounded-xl border border-border bg-muted/60 p-1"
+      >
+        <button
+          type="button"
+          role="tab"
+          id="tab-merchant"
+          aria-selected={roleTab === 'merchant'}
+          aria-controls="login-role-hint"
+          onClick={() => selectRoleTab('merchant')}
+          className={cn(
+            'inline-flex h-11 items-center justify-center gap-2 rounded-lg text-sm font-semibold transition-colors',
+            roleTab === 'merchant'
+              ? 'bg-surface text-navy shadow-[0_1px_3px_rgb(20_33_61/0.12)]'
+              : 'text-muted-foreground hover:text-navy',
+          )}
+        >
+          <Store className="size-4" /> Pemilik UMKM
+        </button>
+        <button
+          type="button"
+          role="tab"
+          id="tab-admin"
+          aria-selected={roleTab === 'admin'}
+          aria-controls="login-role-hint"
+          onClick={() => selectRoleTab('admin')}
+          className={cn(
+            'inline-flex h-11 items-center justify-center gap-2 rounded-lg text-sm font-semibold transition-colors',
+            roleTab === 'admin'
+              ? 'bg-surface text-navy shadow-[0_1px_3px_rgb(20_33_61/0.12)]'
+              : 'text-muted-foreground hover:text-navy',
+          )}
+        >
+          <ShieldCheck className="size-4" /> Admin
+        </button>
+      </div>
+
+      <PageFade key={roleTab}>
+        <p id="login-role-hint" role="tabpanel" aria-labelledby={roleTab === 'admin' ? 'tab-admin' : 'tab-merchant'} className="mt-3 text-xs leading-relaxed text-muted-foreground">
+          {roleTab === 'admin'
+            ? 'Untuk Admin Platform: verifikasi toko, kelola kategori, dan tangani keluhan pelanggan.'
+            : 'Untuk Pemilik UMKM: kelola produk, stok, promo, pesanan, dan laporan toko Anda.'}
+        </p>
+      </PageFade>
 
       <form onSubmit={form.handleSubmit(onSubmit)} className="mt-6 space-y-4" noValidate>
         {error ? <Alert variant="danger" title="Gagal masuk">{error}</Alert> : null}
@@ -93,7 +154,7 @@ export function LoginPage() {
             <button
               type="button"
               onClick={() => setShowPassword((value) => !value)}
-              className="absolute right-1.5 top-1/2 -translate-y-1/2 rounded-md p-2 text-muted-foreground hover:bg-muted hover:text-navy"
+              className="absolute right-1 top-1/2 flex size-10 -translate-y-1/2 items-center justify-center rounded-md text-muted-foreground hover:bg-muted hover:text-navy max-sm:size-11"
               aria-label={showPassword ? 'Sembunyikan kata sandi' : 'Tampilkan kata sandi'}
             >
               {showPassword ? <EyeOff className="size-4" /> : <Eye className="size-4" />}

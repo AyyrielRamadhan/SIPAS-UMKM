@@ -5,6 +5,7 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Badge } from '@/components/ui/badge';
 import { EmptyState } from '@/components/shared/page';
+import { Reveal, Stagger, StaggerItem } from '@/components/shared/motion';
 import { OrderStatusBadge, PaymentStatusBadge } from '@/components/shared/status-badge';
 import { useAppStore } from '@/store';
 import { normalizePhone } from '@/lib/utils';
@@ -34,6 +35,7 @@ export function TrackingPage() {
   return (
     <div className="container-app py-10">
       <div className="mx-auto max-w-3xl">
+        <Reveal>
         <div className="text-center">
           <span className="inline-flex size-12 items-center justify-center rounded-2xl bg-primary-50 text-primary">
             <Truck className="size-6" />
@@ -44,7 +46,9 @@ export function TrackingPage() {
             membaca pesanan yang tersimpan di peramban ini.
           </p>
         </div>
+        </Reveal>
 
+        <Reveal delay={0.08}>
         <div className="mt-6 rounded-2xl border border-border bg-surface p-5">
           <div className="flex gap-2">
             {(['invoice', 'phone'] as const).map((type) => (
@@ -95,6 +99,7 @@ export function TrackingPage() {
             ))}
           </div>
         </div>
+        </Reveal>
 
         {hasSearched ? (
           <div className="mt-6">
@@ -110,14 +115,16 @@ export function TrackingPage() {
                 />
               </div>
             ) : (
-              <div className="space-y-3">
+              <div>
                 <p className="text-xs text-muted-foreground">{results.length} pesanan ditemukan.</p>
+                <Stagger className="mt-3 space-y-3">
                 {results.map((order) => {
                   const merchant = merchants.find((item) => item.id === order.merchantId);
                   const firstItem = orderItems.find((item) => item.orderId === order.id);
                   const count = orderItems.filter((item) => item.orderId === order.id).reduce((sum, item) => sum + item.qty, 0);
                   return (
-                    <div key={order.id} className="rounded-xl border border-border bg-surface p-4">
+                    <StaggerItem key={order.id}>
+                    <div className="rounded-xl border border-border bg-surface p-4">
                       <div className="flex flex-wrap items-start justify-between gap-2">
                         <div>
                           <p className="font-mono text-sm font-bold text-navy">{order.invoice}</p>
@@ -148,24 +155,28 @@ export function TrackingPage() {
                         </Link>
                       ) : null}
                     </div>
+                    </StaggerItem>
                   );
                 })}
+                </Stagger>
               </div>
             )}
           </div>
         ) : (
-          <div className="mt-6 grid gap-3 sm:grid-cols-3">
+          <Stagger className="mt-6 grid gap-3 sm:grid-cols-3">
             {[
               { title: 'Invoice', text: 'Gunakan nomor INV-YYMMDD-NNNN yang tampil setelah checkout.' },
               { title: 'Pembayaran', text: 'Unggah bukti transfer sebelum batas 24 jam agar pesanan tidak kedaluwarsa.' },
               { title: 'Pengiriman', text: 'Toko menghubungi via WhatsApp untuk konfirmasi ongkir dan kurir.' },
             ].map((item) => (
-              <div key={item.title} className="rounded-xl border border-border bg-surface p-4">
-                <Badge tone="muted">{item.title}</Badge>
-                <p className="mt-2 text-xs leading-relaxed text-muted-foreground">{item.text}</p>
-              </div>
+              <StaggerItem key={item.title} className="h-full">
+                <div className="h-full rounded-xl border border-border bg-surface p-4">
+                  <Badge tone="muted">{item.title}</Badge>
+                  <p className="mt-2 text-xs leading-relaxed text-muted-foreground">{item.text}</p>
+                </div>
+              </StaggerItem>
             ))}
-          </div>
+          </Stagger>
         )}
       </div>
     </div>

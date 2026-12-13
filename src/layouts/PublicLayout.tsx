@@ -3,6 +3,7 @@ import { Link, NavLink, Outlet, useLocation } from 'react-router-dom';
 import { ArrowRight, LayoutGrid, Menu, ShieldCheck, ShoppingBag, X } from 'lucide-react';
 import { BrandLogo } from '@/components/shared/brand';
 import { LinkButton } from '@/components/ui/link-button';
+import { PageFade, Reveal } from '@/components/shared/motion';
 import { useAppStore } from '@/store';
 import { cn } from '@/lib/utils';
 
@@ -118,8 +119,10 @@ export function PublicLayout() {
         ) : null}
       </header>
 
-      <main className="flex-1" key={location.pathname}>
-        <Outlet />
+      <main className="flex-1">
+        <PageFade key={location.pathname}>
+          <Outlet />
+        </PageFade>
       </main>
 
       <footer className="no-print mt-16 border-t border-border bg-surface">
@@ -189,6 +192,7 @@ export function PublicLayout() {
 export function PublicCtaBand() {
   return (
     <div className="container-app">
+      <Reveal>
       <div className="relative overflow-hidden rounded-2xl bg-navy px-6 py-10 text-white sm:px-10">
         <div className="pointer-events-none absolute right-6 top-6 hidden items-end gap-1.5 sm:flex" aria-hidden="true">
           <span className="h-6 w-2 rounded-sm bg-white/15" />
@@ -204,6 +208,16 @@ export function PublicCtaBand() {
             <p className="mt-2 max-w-xl text-sm leading-relaxed text-white/70">
               Daftarkan toko, unggah produk, dan terima pesanan langsung dari katalog digital SIPAS-UMKM.
             </p>
+            <p className="mt-4 text-xs text-white/55">
+              Sudah punya akun?{' '}
+              <Link to="/auth/login?role=merchant" className="font-semibold text-white underline-offset-4 hover:underline">
+                Masuk sebagai Pemilik UMKM
+              </Link>
+              {' · '}
+              <Link to="/auth/login?role=admin" className="font-semibold text-white underline-offset-4 hover:underline">
+                Masuk sebagai Admin
+              </Link>
+            </p>
           </div>
           <div className="flex flex-wrap gap-3">
             <LinkButton to="/daftar" variant="accent">
@@ -215,6 +229,7 @@ export function PublicCtaBand() {
           </div>
         </div>
       </div>
+      </Reveal>
     </div>
   );
 }

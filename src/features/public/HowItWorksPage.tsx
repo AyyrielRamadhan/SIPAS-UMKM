@@ -1,6 +1,7 @@
 import { BadgeCheck, Boxes, CheckCircle2, CreditCard, FileSpreadsheet, Store } from 'lucide-react';
 import { LinkButton } from '@/components/ui/link-button';
 import { SectionHeading } from '@/components/shared/page';
+import { Reveal, RevealText, Stagger, StaggerItem } from '@/components/shared/motion';
 import { useDocumentTitle } from '@/hooks';
 
 const steps = [
@@ -55,7 +56,7 @@ export function HowItWorksPage() {
     <div className="container-app py-12">
       <div className="mx-auto max-w-3xl text-center">
         <h1 className="text-3xl font-extrabold tracking-tight text-navy sm:text-4xl">
-          Cara kerja SIPAS-UMKM
+          <RevealText text="Cara kerja SIPAS-UMKM" />
         </h1>
         <p className="mt-3 text-sm leading-relaxed text-muted-foreground sm:text-base">
           Alur dari pendaftaran toko sampai laporan penjualan, dirancang mengikuti proses bisnis UMKM
@@ -63,21 +64,24 @@ export function HowItWorksPage() {
         </p>
       </div>
 
-      <div className="mt-10 grid gap-4 sm:grid-cols-2">
+      <Stagger className="mt-10 grid gap-4 sm:grid-cols-2">
         {steps.map((step, index) => (
-          <div key={step.title} className="rounded-2xl border border-border bg-surface p-5">
-            <div className="flex items-center gap-3">
-              <span className="flex size-10 items-center justify-center rounded-xl bg-primary text-white">
-                <step.icon className="size-5" />
-              </span>
-              <span className="text-xs font-bold uppercase tracking-wider text-muted-foreground">Langkah {index + 1}</span>
+          <StaggerItem key={step.title} className="h-full">
+            <div className="h-full rounded-2xl border border-border bg-surface p-5">
+              <div className="flex items-center gap-3">
+                <span className="flex size-10 items-center justify-center rounded-xl bg-primary text-white">
+                  <step.icon className="size-5" />
+                </span>
+                <span className="text-xs font-bold uppercase tracking-wider text-muted-foreground">Langkah {index + 1}</span>
+              </div>
+              <p className="mt-3 font-semibold text-navy">{step.title}</p>
+              <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{step.text}</p>
             </div>
-            <p className="mt-3 font-semibold text-navy">{step.title}</p>
-            <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{step.text}</p>
-          </div>
+          </StaggerItem>
         ))}
-      </div>
+      </Stagger>
 
+      <Reveal>
       <div className="mt-10 rounded-2xl border border-border bg-surface p-6">
         <div className="flex items-center gap-2">
           <BadgeCheck className="size-5 text-primary" />
@@ -96,20 +100,23 @@ export function HowItWorksPage() {
           ))}
         </div>
       </div>
+      </Reveal>
 
       <div className="mt-10">
         <SectionHeading eyebrow="FAQ" title="Pertanyaan yang sering diajukan" align="left" />
-        <div className="mt-4 space-y-2">
+        <Stagger className="mt-4 space-y-2">
           {faqs.map((faq) => (
-            <details key={faq.q} className="group rounded-xl border border-border bg-surface p-4">
-              <summary className="flex cursor-pointer list-none items-center justify-between gap-3 text-sm font-semibold text-navy">
-                {faq.q}
-                <CheckCircle2 className="size-4 shrink-0 text-primary transition-transform group-open:rotate-45" />
-              </summary>
-              <p className="mt-2 text-xs leading-relaxed text-muted-foreground">{faq.a}</p>
-            </details>
+            <StaggerItem key={faq.q}>
+              <details className="group rounded-xl border border-border bg-surface p-4">
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-3 text-sm font-semibold text-navy">
+                  {faq.q}
+                  <CheckCircle2 className="size-4 shrink-0 text-primary transition-transform group-open:rotate-45" />
+                </summary>
+                <p className="mt-2 text-xs leading-relaxed text-muted-foreground">{faq.a}</p>
+              </details>
+            </StaggerItem>
           ))}
-        </div>
+        </Stagger>
       </div>
 
       <div className="mt-10 flex flex-wrap justify-center gap-3">

@@ -1,6 +1,7 @@
 import { Link, Outlet } from 'react-router-dom';
 import { ArrowLeft, BadgeCheck, ChartNoAxesColumnIncreasing, ShieldCheck, Store } from 'lucide-react';
 import { BrandLogo } from '@/components/shared/brand';
+import { PageFade, Reveal, Stagger, StaggerItem } from '@/components/shared/motion';
 
 const benefits = [
   { icon: Store, text: 'Profil toko dan katalog produk dalam satu halaman.' },
@@ -25,7 +26,7 @@ export function AuthLayout() {
           </Link>
         </div>
 
-        <div className="relative max-w-md">
+        <Reveal className="relative max-w-md">
           <p className="text-xs font-bold uppercase tracking-[0.2em] text-accent">Platform UMKM</p>
           <h2 className="mt-3 text-3xl font-bold leading-tight tracking-tight">
             Operasional toko lebih rapi.
@@ -36,17 +37,19 @@ export function AuthLayout() {
             SIPAS-UMKM membantu pemilik usaha mengelola produk, stok, promo, pesanan, dan laporan
             penjualan tanpa pencatatan manual.
           </p>
-          <ul className="mt-7 space-y-3.5">
+          <Stagger className="mt-7 space-y-3.5" delay={0.15}>
             {benefits.map((benefit) => (
-              <li key={benefit.text} className="flex items-start gap-3 text-sm text-white/80">
-                <span className="mt-0.5 flex size-8 shrink-0 items-center justify-center rounded-lg bg-white/10">
-                  <benefit.icon className="size-4 text-accent" />
-                </span>
-                <span className="leading-relaxed">{benefit.text}</span>
-              </li>
+              <StaggerItem key={benefit.text}>
+                <div className="flex items-start gap-3 text-sm text-white/80">
+                  <span className="mt-0.5 flex size-8 shrink-0 items-center justify-center rounded-lg bg-white/10">
+                    <benefit.icon className="size-4 text-accent" />
+                  </span>
+                  <span className="leading-relaxed">{benefit.text}</span>
+                </div>
+              </StaggerItem>
             ))}
-          </ul>
-        </div>
+          </Stagger>
+        </Reveal>
 
         <div className="relative flex items-center justify-between text-[11px] text-white/45">
           <span>© {new Date().getFullYear()} SIPAS-UMKM</span>
@@ -65,7 +68,9 @@ export function AuthLayout() {
 
         <main className="flex flex-1 items-center justify-center px-5 py-8 sm:px-8">
           <div className="w-full max-w-md">
-            <Outlet />
+            <PageFade>
+              <Outlet />
+            </PageFade>
           </div>
         </main>
 
