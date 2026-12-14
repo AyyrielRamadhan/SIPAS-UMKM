@@ -19,12 +19,13 @@ import {
   Truck,
   Upload,
   XCircle,
+  ZoomIn,
 } from 'lucide-react';
 import { toast } from 'sonner';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Alert } from '@/components/ui/alert';
-import { ImageUpload } from '@/components/shared/media';
+import { ImageLightbox, ImageUpload } from '@/components/shared/media';
 import { EmptyState } from '@/components/shared/page';
 import { CopyButton } from '@/components/shared/misc';
 import { OrderStatusBadge, PaymentStatusBadge } from '@/components/shared/status-badge';
@@ -48,6 +49,7 @@ export function OrderPage() {
   const [proof, setProof] = useState('');
   const [method, setMethod] = useState<'transfer' | 'qris'>('transfer');
   const [uploading, setUploading] = useState(false);
+  const [qrisOpen, setQrisOpen] = useState(false);
 
   const countdown = useCountdown(order?.expiresAt ?? new Date().toISOString());
 
@@ -198,9 +200,21 @@ export function OrderPage() {
                     </p>
                     {merchant.payment.qrisImage ? (
                       <div className="mt-2 flex items-center gap-3">
-                        <img src={merchant.payment.qrisImage} alt="Kode QRIS toko" width={96} height={96} className="size-24 rounded-lg border border-border bg-white p-1" />
+                        <button
+                          type="button"
+                          onClick={() => setQrisOpen(true)}
+                          className="group relative shrink-0 cursor-zoom-in overflow-hidden rounded-lg border border-border bg-white"
+                          aria-label="Perbesar gambar QRIS"
+                          title="Klik untuk memperbesar"
+                        >
+                          <img src={merchant.payment.qrisImage} alt="Kode QRIS toko" width={96} height={96} className="size-24 p-1" />
+                          <span className="absolute inset-0 flex items-center justify-center bg-navy/50 opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100">
+                            <ZoomIn className="size-5 text-white" />
+                          </span>
+                        </button>
                         <p className="text-[11px] leading-relaxed text-muted-foreground">
                           Pindai kode QRIS untuk membayar. Nominal tetap <strong className="text-navy">{formatCurrency(order.total)}</strong>.
+                          Klik gambar untuk memperbesar.
                         </p>
                       </div>
                     ) : (
@@ -400,6 +414,13 @@ export function OrderPage() {
           </div>
         </aside>
       </div>
+
+      <ImageLightbox
+        src={merchant?.payment.qrisImage}
+        alt="Kode QRIS toko"
+        open={qrisOpen}
+        onOpenChange={setQrisOpen}
+      />
     </div>
   );
 }

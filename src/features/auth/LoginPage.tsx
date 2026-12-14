@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link, Navigate, useNavigate, useSearchParams } from 'react-router-dom';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
@@ -19,11 +19,14 @@ export function LoginPage() {
   const [error, setError] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
   const login = useAppStore((state) => state.login);
+  const logout = useAppStore((state) => state.logout);
   const session = useAppStore((state) => state.session);
   const merchants = useAppStore((state) => state.merchants);
   const navigate = useNavigate();
   const [searchParams, setSearchParams] = useSearchParams();
   const nextPath = searchParams.get('next');
+  const switchAccount = searchParams.get('switch') === '1';
+  const switchHandled = useRef(false);
   const [roleTab, setRoleTab] = useState<'merchant' | 'admin'>(
     () => (searchParams.get('role') === 'admin' ? 'admin' : 'merchant'),
   );
@@ -42,7 +45,15 @@ export function LoginPage() {
   });
 
   useEffect(() => {
-    if (!session) return;
+    if (!switchAccount || switchHandled.current) return;
+    // Tab yang dibuka lewat duplikasi/tautan dapat mewarisi sesi tab lain.
+    // Bersihkan hanya sesi tab ini sekali, agar dapat masuk dengan akun berbeda.
+    switchHandled.current = true;
+    logout();
+  }, [switchAccount, logout]);
+
+  useEffect(() => {
+    if (!session || switchAccount) return;
     const target =
       nextPath ||
       (session.role === 'admin'
@@ -51,9 +62,9 @@ export function LoginPage() {
           ? '/merchant'
           : '/merchant/status');
     navigate(target, { replace: true });
-  }, [session, nextPath, navigate, merchants]);
+  }, [session, switchAccount, nextPath, navigate, merchants]);
 
-  if (session) return <Navigate to={session.role === 'admin' ? '/admin' : '/merchant'} replace />;
+  if (session && !switchAccount) return <Navigate to={session.role === 'admin' ? '/admin' : '/merchant'} replace />;
 
   const onSubmit = async (values: LoginValues) => {
     setError(null);
@@ -81,6 +92,12 @@ export function LoginPage() {
         Gunakan akun Pemilik UMKM atau Admin Platform sesuai peran Anda. Pelanggan tidak perlu
         masuk untuk berbelanja.
       </p>
+
+      {switchAccount ? (
+        <Alert variant="info" className="mt-4" title="Tab ini siap untuk akun lain">
+          Sesi tab lain tidak terpengaruh. Masuk dengan akun yang ingin dipakai khusus di tab ini.
+        </Alert>
+      ) : null}
 
       <div
         role="tablist"

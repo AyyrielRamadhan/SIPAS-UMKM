@@ -1,5 +1,5 @@
 import { create } from 'zustand';
-import { persist } from 'zustand/middleware';
+import { createJSONStorage, persist } from 'zustand/middleware';
 import bcrypt from 'bcryptjs';
 import { format } from 'date-fns';
 import type {
@@ -28,6 +28,7 @@ import type {
 } from '@/types';
 import { createInitialData } from '@/data/initial-data';
 import {
+  SESSION_STORAGE_KEY,
   STORAGE_KEY,
   STORE_VERSION,
   newAuditLog,
@@ -37,6 +38,7 @@ import { generateInvoice, normalizeInvoice } from '@/lib/invoice';
 import { findPromoByCode, validatePromo } from '@/lib/promo';
 import { availableStock, validateStockLines } from '@/lib/stock';
 import { normalizePhone, nowIso, slugify, uid } from '@/lib/utils';
+import { createTabbedSessionStorage } from './persistence';
 
 interface AppData {
   version: number;
@@ -1526,6 +1528,7 @@ export const useAppStore = create<AppStore>()(
     {
       name: STORAGE_KEY,
       version: STORE_VERSION,
+      storage: createJSONStorage(() => createTabbedSessionStorage(SESSION_STORAGE_KEY)),
       migrate: (persisted, version) =>
         version === STORE_VERSION ? (persisted as AppStore) : (buildInitialState() as unknown as AppStore),
     },

@@ -10,6 +10,8 @@ import type {
 } from '@/types';
 
 export const STORAGE_KEY = 'sipas-umkm-store-v1';
+// Sesi login disimpan per tab agar beberapa akun dapat dipakai bersamaan.
+export const SESSION_STORAGE_KEY = `${STORAGE_KEY}-session`;
 export const STORE_VERSION = 2;
 export const RESERVATION_HOURS = 24;
 export const MAX_UPLOAD_MB = 2;

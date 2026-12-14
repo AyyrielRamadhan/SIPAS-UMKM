@@ -6,6 +6,8 @@ Catatan teknis untuk pengembang dan penilai proyek. Dokumen ini menjelaskan kepu
 
 Aplikasi adalah SPA React 19 + TypeScript yang dibangun dengan Vite. Tidak ada backend: seluruh data disimpan di `localStorage` melalui middleware `persist` milik Zustand. Pendekatan ini dipilih karena proyek berfokus pada pemodelan proses bisnis dan antarmuka, bukan infrastruktur server.
 
+Sesi login diperlakukan khusus: hanya `session` yang disimpan di `sessionStorage`, sedangkan data aplikasi lainnya tetap di `localStorage`. Dengan begitu setiap tab dapat masuk dengan akun berbeda (misalnya merchant di satu tab dan admin di tab lain) tanpa saling menimpa sesi, sementara produk, pesanan, dan data lain tetap tersinkron antar-tab. Tombol **Masuk sebagai akun lain** di sidebar membuka `#/auth/login?switch=1` pada tab baru dan membersihkan sesi bawaan tab tersebut bila sesi sempat tersalin.
+
 ```text
 UI (features/*, components/*)
         │  membaca state via selector, memanggil action
@@ -113,7 +115,7 @@ Kata sandi admin disimpan sebagai hash bcrypt yang sudah dihitung. Pendaftaran t
 - `Button` tidak memiliki `asChild`; navigasi memakai `LinkButton`.
 - Token warna dan tipografi di `src/index.css` (Tailwind 4 `@theme`), font Plus Jakarta Sans dibundel via `@fontsource-variable`.
 - Tema: navy `#14213D`, primary `#3157D5`, accent `#E9B44C`, kanvas `#F7F8FC`.
-- Gambar memakai `SafeImage` (fallback saat gagal) dan `ImageUpload`/`ImageLightbox` untuk bukti pembayaran.
+- Gambar memakai `SafeImage` (fallback saat gagal) dan `ImageUpload`/`ImageLightbox` untuk bukti pembayaran. Gambar QRIS pada halaman pesanan juga dapat diklik untuk dibuka di lightbox agar mudah dipindai.
 - Semua halaman dashboard responsif; tabel berubah menjadi daftar kartu pada layar kecil.
 
 ## 10. Pengujian dan Verifikasi

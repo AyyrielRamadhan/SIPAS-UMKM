@@ -78,6 +78,7 @@ Karena data disimpan di localStorage dengan versi skema, membuka versi baru apli
 - Desain responsif untuk ponsel, tablet, dan desktop.
 - Notifikasi dalam aplikasi dan penanda pesanan yang memerlukan tindakan.
 - Data persisten di localStorage dengan sinkronisasi antar-tab.
+- Sesi login disimpan per tab (sessionStorage), sehingga beberapa tab dapat masuk dengan akun berbeda tanpa saling mengeluarkan.
 - PWA: manifest, ikon, dan service worker untuk pemuatan ulang secara offline setelah kunjungan pertama.
 - Pemeriksaan otomatis pesanan kedaluwarsa.
 
@@ -160,6 +161,7 @@ public/         # favicon, ikon PWA
 ## Catatan dan Batasan
 
 - **Data lokal:** semua data disimpan di `localStorage` peramban. Menghapus data situs akan mengembalikan aplikasi ke kondisi awal.
+- **Sesi per tab:** identitas login disimpan di `sessionStorage`, jadi satu tab dapat masuk sebagai Pemilik UMKM dan tab lain sebagai Admin. Data bisnis tetap dibagi antar-tab.
 - **Pembayaran manual:** aplikasi tidak terhubung ke payment gateway. Pembeli mentransfer ke rekening toko dan pemilik toko memverifikasi bukti pembayaran.
 - **Reservasi stok 24 jam:** stok pesanan berstatus *Menunggu Pembayaran* ditahan hingga pembayaran diverifikasi atau invoice kedaluwarsa.
 - **Laporan pendapatan:** hanya menghitung pesanan berstatus **Pesanan Selesai**, dengan dasar tanggal `completedAt`.

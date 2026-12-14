@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { NavLink, useLocation } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { LogOut, Menu, X } from 'lucide-react';
+import { LogOut, Menu, X, ExternalLink } from 'lucide-react';
 import { toast } from 'sonner';
 import { BrandLogo } from '@/components/shared/brand';
 import { PageFade } from '@/components/shared/motion';
@@ -62,6 +62,8 @@ export function DashboardShell({
     toast.success('Berhasil keluar.');
   };
 
+  const switchAccountHref = `${import.meta.env.BASE_URL}#/auth/login?switch=1`;
+
   const sidebar = (
     <div className="flex h-full flex-col">
       <div className="flex h-16 items-center justify-between border-b border-border px-5">
@@ -119,6 +121,15 @@ export function DashboardShell({
       </nav>
 
       <div className="border-t border-border p-3">
+        <a
+          href={switchAccountHref}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="mb-2 flex items-center justify-center gap-1.5 rounded-lg border border-dashed border-border px-2 py-2 text-[11px] font-semibold text-muted-foreground transition-colors hover:border-primary/40 hover:text-primary"
+          title="Buka tab baru untuk masuk dengan akun lain"
+        >
+          <ExternalLink className="size-3.5" /> Masuk sebagai akun lain
+        </a>
         <div className="flex items-center gap-2.5 rounded-lg bg-muted/60 p-2.5">
           <Avatar name={user?.name ?? 'Pengguna'} />
           <div className="min-w-0 flex-1">
